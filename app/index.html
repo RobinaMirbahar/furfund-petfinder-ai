@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FurFund — AI-Powered Micro-Sponsorship for PetFinder.my</title>
+  <meta name="description" content="Low-cost, ML-powered micro-sponsorship fundraising platform and embeddable widget for PetFinder.my animal shelters." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#feed" class="brand" id="brandHomeLink">
+        <div class="brand-logo" aria-hidden="true">🐾</div>
+        <div class="brand-text">
+          <span class="brand-name">FurFund</span>
+          <span class="brand-sub">PetFinder.my · AI Fur Good</span>
+        </div>
+      </a>
+
+      <nav class="nav-tabs" role="tablist" aria-label="FurFund Sections">
+        <button class="nav-tab active" role="tab" aria-selected="true" data-tab="feed">
+          <span>💛</span> Donor Feed
+        </button>
+        <button class="nav-tab" role="tab" aria-selected="false" data-tab="shelter">
+          <span>🏥</span> Shelter Dashboard
+        </button>
+        <button class="nav-tab" role="tab" aria-selected="false" data-tab="widget">
+          <span>🧩</span> Embeddable Widget
+        </button>
+      </nav>
+
+      <div class="data-source-pill" id="dataSourcePill" title="Data source status">
+        <span class="status-dot"></span>
+        <span id="dataSourceText">Loading ML data...</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- =========================================================
+         TAB 1: DONOR MATCHING & MICRO-SPONSORSHIP FEED
+         ========================================================= -->
+    <section id="tab-feed" class="tab-panel active" role="tabpanel">
+      <div class="hero">
+        <div>
+          <div class="hero-eyebrow">✨ ML-Prioritized Micro-Sponsorships · RM 0/mo Static Hosting</div>
+          <h1>Fund real shelter care in one tap — starting from RM 5.</h1>
+          <p>
+            Our lightweight ML engine predicts which PetFinder.my pets face long adoption delays
+            and turns their profiles into transparent, itemized care micro-goals so overlooked
+            animals get funded first.
+          </p>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-box">
+            <div class="stat-value" id="statActivePets">0</div>
+            <div class="stat-label">Active Pet Campaigns</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-value" id="statHighUrgency">0</div>
+            <div class="stat-label">High-Urgency / Overlooked</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-value" id="statTotalRaised">RM 0</div>
+            <div class="stat-label">Micro-Goals Funded</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-value">&lt; $5/mo</div>
+            <div class="stat-label">Zero-GPU Static Architecture</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filter & Donor Preference Bar -->
+      <div class="filter-bar">
+        <div class="filter-row">
+          <div class="filter-group">
+            <span class="filter-label">Filter</span>
+            <select id="filterType" class="select-control" aria-label="Filter by pet type">
+              <option value="all">All Pets (Dogs &amp; Cats)</option>
+              <option value="Dog">Dogs Only</option>
+              <option value="Cat">Cats Only</option>
+            </select>
+
+            <select id="filterUrgency" class="select-control" aria-label="Filter by urgency">
+              <option value="all">All Urgency Levels</option>
+              <option value="critical">Critical Urgency (80–100)</option>
+              <option value="high">High Urgency (60–79)</option>
+              <option value="moderate">Moderate (&lt; 60)</option>
+            </select>
+
+            <select id="sortBy" class="select-control" aria-label="Sort campaigns">
+              <option value="urgency">Sort: ML Urgency (Highest)</option>
+              <option value="match">Sort: Best Donor Match</option>
+              <option value="progress">Sort: Closest to Goal</option>
+              <option value="age">Sort: Senior Pets First</option>
+            </select>
+          </div>
+
+          <input
+            type="search"
+            id="searchInput"
+            class="input-search"
+            placeholder="Search name, breed, state, need..."
+            aria-label="Search pet campaigns"
+          />
+        </div>
+
+        <div class="filter-row">
+          <div class="filter-group">
+            <span class="filter-label">AI Donor Match</span>
+            <div class="pref-pills" id="donorPrefPills">
+              <button class="pref-pill active" data-pref="all">All Causes</button>
+              <button class="pref-pill" data-pref="medical">🩺 Medical &amp; Recovery</button>
+              <button class="pref-pill" data-pref="senior">🤍 Senior &amp; Overlooked</button>
+              <button class="pref-pill" data-pref="vaccine">💉 Vaccines &amp; Deworming</button>
+              <button class="pref-pill" data-pref="sterilize">✂️ Sterilization</button>
+              <button class="pref-pill" data-pref="kibble">🥣 Kibble &amp; Treats</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="feed-meta">
+        <span id="feedCountLabel">Showing 0 campaigns</span>
+        <span>💡 Click any <strong>RM micro-goal</strong> to sponsor in 1 tap</span>
+      </div>
+
+      <div class="campaign-grid" id="campaignGrid">
+        <!-- Populated dynamically by app.js -->
+      </div>
+    </section>
+
+    <!-- =========================================================
+         TAB 2: SHELTER ZERO-EFFORT DASHBOARD
+         ========================================================= -->
+    <section id="tab-shelter" class="tab-panel" role="tabpanel">
+      <div class="two-col-layout">
+        <!-- Left: Input / Select PetFinder.my Profile -->
+        <div class="panel-card">
+          <h2>🏥 Shelter Zero-Effort Campaign Generator</h2>
+          <p class="panel-desc">
+            Shelters never have to write fundraising copy. Select an existing PetFinder.my listing
+            or paste a raw profile — FurFund's ML logic scores adoption-delay risk and extracts
+            itemized micro-goals automatically.
+          </p>
+
+          <div class="form-field full" style="margin-bottom: 1rem;">
+            <label for="shelterPresetSelect">Quick-Load PetFinder.my Profile</label>
+            <select id="shelterPresetSelect" class="select-control">
+              <option value="">-- Choose a PetFinder.my profile to inspect --</option>
+            </select>
+          </div>
+
+          <form id="shelterForm" class="form-grid">
+            <div class="form-field">
+              <label for="sfName">Pet Name</label>
+              <input type="text" id="sfName" value="Milo" required />
+            </div>
+            <div class="form-field">
+              <label for="sfType">Pet Type</label>
+              <select id="sfType">
+                <option value="Dog">Dog</option>
+                <option value="Cat">Cat</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="sfAge">Age (Months)</label>
+              <input type="number" id="sfAge" min="1" max="240" value="72" />
+            </div>
+            <div class="form-field">
+              <label for="sfBreed">Breed</label>
+              <input type="text" id="sfBreed" value="Mixed Breed (Local)" />
+            </div>
+            <div class="form-field">
+              <label for="sfState">State (Malaysia)</label>
+              <select id="sfState">
+                <option value="Selangor">Selangor</option>
+                <option value="Kuala Lumpur">Kuala Lumpur</option>
+                <option value="Penang">Penang</option>
+                <option value="Johor">Johor</option>
+                <option value="Perak">Perak</option>
+                <option value="Sabah">Sabah</option>
+                <option value="Sarawak">Sarawak</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="sfHealth">Health Status</label>
+              <select id="sfHealth">
+                <option value="1">Healthy</option>
+                <option value="2" selected>Minor Injury / Needs Vet Care</option>
+                <option value="3">Serious Injury / Special Needs</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="sfPhotoAmt">Photo Count (PetFinder.my)</label>
+              <input type="number" id="sfPhotoAmt" min="0" max="20" value="1" />
+            </div>
+            <div class="form-field">
+              <label for="sfFee">Adoption Fee (RM)</label>
+              <input type="number" id="sfFee" min="0" max="1000" value="0" />
+            </div>
+
+            <div class="form-field full">
+              <label>Current Medical Status</label>
+              <div class="checkbox-row">
+                <label class="checkbox-item">
+                  <input type="checkbox" id="sfVaccinated" /> Vaccinated
+                </label>
+                <label class="checkbox-item">
+                  <input type="checkbox" id="sfDewormed" /> Dewormed
+                </label>
+                <label class="checkbox-item">
+                  <input type="checkbox" id="sfSterilized" /> Sterilized
+                </label>
+              </div>
+            </div>
+
+            <div class="form-field full">
+              <label for="sfDescription">Raw PetFinder.my Description</label>
+              <textarea id="sfDescription">Rescued near a roadside market in Klang. Gentle senior boy with a mild skin infection and limping slightly on his back leg. Needs vet checkup, vaccination, and monthly kibble while waiting for a loving foster or forever home.</textarea>
+            </div>
+
+            <div class="form-field full" style="display:flex; flex-direction:row; gap:0.6rem; margin-top:0.25rem;">
+              <button type="submit" class="btn btn-brand" style="flex:1;">
+                ⚡ Run AI Urgency &amp; Micro-Goal Analysis
+              </button>
+              <button type="button" id="publishToFeedBtn" class="btn btn-primary">
+                + Publish to Live Feed
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Right: Auto-Generated Output -->
+        <div class="panel-card">
+          <h2>🤖 Auto-Generated FurFund Campaign</h2>
+          <p class="panel-desc">
+            Live output generated from the PetFinder.my profile fields and NLP care-need extraction.
+          </p>
+
+          <div class="score-gauge-box">
+            <div class="score-circle" id="shScoreCircle">
+              <span class="num" id="shScoreNum">86</span>
+              <span class="lbl">Urgency</span>
+            </div>
+            <div>
+              <div style="font-weight:800; font-size:0.98rem;" id="shUrgencyTier">Critical Priority — Overlooked Boost Active</div>
+              <div style="font-size:0.8rem; color:var(--text-secondary);" id="shFairnessNote">
+                Fairness guardrail: Senior &amp; low-photo profile boosted for donor visibility.
+              </div>
+              <ul class="factor-list" id="shFactors"></ul>
+            </div>
+          </div>
+
+          <div class="micro-goals-title">Auto-Extracted Itemized Micro-Goals</div>
+          <div class="micro-goals-list" id="shMicroGoals" style="margin-bottom:1.1rem;"></div>
+
+          <div class="micro-goals-title">Auto-Generated Campaign Copy (Zero Shelter Writing)</div>
+          <div class="generated-copy-box" id="shGeneratedCopy"></div>
+
+          <button type="button" id="copyShelterCopyBtn" class="btn btn-outline btn-block">
+            📋 Copy Campaign Copy for WhatsApp / Facebook
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         TAB 3: EMBEDDABLE WIDGET PREVIEW
+         ========================================================= -->
+    <section id="tab-widget" class="tab-panel" role="tabpanel">
+      <div class="two-col-layout">
+        <div class="panel-card">
+          <h2>🧩 Embeddable PetFinder.my Widget</h2>
+          <p class="panel-desc">
+            Drop a single lightweight <code>&lt;iframe&gt;</code> or <code>&lt;script&gt;</code>
+            onto any PetFinder.my pet listing page. Donors can fund RM 5 / RM 15 / RM 30 care goals
+            directly on the pet's profile without leaving the page.
+          </p>
+
+          <div class="form-grid" style="margin-bottom: 1rem;">
+            <div class="form-field">
+              <label for="widgetPetSelect">Preview Pet Profile</label>
+              <select id="widgetPetSelect" class="select-control"></select>
+            </div>
+            <div class="form-field">
+              <label for="widgetThemeSelect">Widget Theme</label>
+              <select id="widgetThemeSelect" class="select-control">
+                <option value="light">PetFinder Clean Light</option>
+                <option value="warm">Warm Shelter Amber</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="micro-goals-title">Option A: Zero-JS Iframe Embed (Recommended)</div>
+          <pre class="code-block" id="iframeSnippet"></pre>
+          <button type="button" class="btn btn-brand btn-sm" id="copyIframeBtn" style="margin-bottom: 1.25rem;">
+            📋 Copy Iframe Snippet
+          </button>
+
+          <div class="micro-goals-title">Option B: Auto-Mount Script Tag</div>
+          <pre class="code-block" id="scriptSnippet"></pre>
+          <button type="button" class="btn btn-outline btn-sm" id="copyScriptBtn">
+            📋 Copy Script Snippet
+          </button>
+        </div>
+
+        <div class="panel-card">
+          <h2>📱 Live Widget Preview</h2>
+          <p class="panel-desc">
+            Interactive preview of <code>app/widget.html</code> — try clicking a micro-goal button inside!
+          </p>
+          <div class="widget-preview-stage">
+            <iframe
+              id="widgetPreviewIframe"
+              class="widget-iframe"
+              title="FurFund Embeddable Pet Widget Preview"
+              src="widget.html"
+            ></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       MODAL 1: ONE-TAP MOCK DONATION FLOW
+       ========================================================= -->
+  <div class="modal-backdrop" id="donateModal" role="dialog" aria-modal="true" aria-labelledby="donateModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="donateModalTitle">One-Tap Micro-Sponsorship</h3>
+        <button class="modal-close" id="closeDonateModal" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div id="donateSummaryBox" style="background:var(--surface-subtle); padding:0.85rem; border-radius:var(--radius-sm); margin-bottom:0.9rem;">
+          <!-- Filled by JS -->
+        </div>
+
+        <div class="form-field" style="margin-bottom:0.75rem;">
+          <label for="donorNameInput">Your Name (for Impact Card)</label>
+          <input type="text" id="donorNameInput" placeholder="e.g., Aina / Kind Malaysian" value="Kind Supporter" />
+        </div>
+
+        <div class="form-field" style="margin-bottom:0.5rem;">
+          <label for="donorNoteInput">Optional Note to Shelter</label>
+          <input type="text" id="donorNoteInput" placeholder="Stay strong, little one! 🐾" />
+        </div>
+
+        <div class="micro-goals-title" style="margin-top:0.85rem;">Instant Mock Payment Method</div>
+        <div class="payment-methods" id="paymentMethods">
+          <button type="button" class="pay-btn active" data-method="DuitNow QR">DuitNow QR</button>
+          <button type="button" class="pay-btn" data-method="Touch 'n Go">TNG eWallet</button>
+          <button type="button" class="pay-btn" data-method="FPX Online">FPX Bank</button>
+        </div>
+
+        <button type="button" id="confirmDonateBtn" class="btn btn-primary btn-block">
+          💛 Complete Mock Sponsorship
+        </button>
+        <p style="font-size:0.73rem; color:var(--text-muted); text-align:center; margin:0.6rem 0 0;">
+          Demo mode: No real charge is made. 100% of funds in production route directly to verified shelters.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 2: INSTANT SHAREABLE IMPACT CARD
+       ========================================================= -->
+  <div class="modal-backdrop" id="impactModal" role="dialog" aria-modal="true" aria-labelledby="impactModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="impactModalTitle">🎉 Sponsorship Confirmed!</h3>
+        <button class="modal-close" id="closeImpactModal" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="impact-card-visual" id="impactCardVisual">
+          <div class="impact-badge-top">🐾 FurFund · PetFinder.my Impact Card</div>
+          <div style="font-size:0.88rem; opacity:0.92;" id="icDonorLine">Thank you, Kind Supporter!</div>
+          <div class="impact-amount" id="icAmount">RM 15</div>
+          <div class="impact-item" id="icItem">Deworming Treatment</div>
+          <div class="impact-pet-note" id="icPetNote">
+            Directly sponsored for Milo (ML Urgency 88/100) in Selangor.
+          </div>
+        </div>
+
+        <div class="impact-actions">
+          <button type="button" id="downloadImpactBtn" class="btn btn-brand">
+            ⬇ Download PNG Card
+          </button>
+          <button type="button" id="copyImpactLinkBtn" class="btn btn-outline">
+            🔗 Copy Share Text
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <footer class="site-footer">
+    <strong>FurFund</strong> — Built for <em>Kaggle PetFinder.my - AI Fur Good</em> ·
+    Zero-GPU Static Frontend + Lightweight Scikit-Learn Urgency &amp; Care-Need Pipeline.
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

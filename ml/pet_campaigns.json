@@ -1,0 +1,3728 @@
+{
+  "metadata": {
+    "project": "FurFund AI — PetFinder.my AI Fur Good",
+    "data_source": "synthetic_petfinder_schema",
+    "generated_at_utc": "2026-12-20T07:34:08.283125+00:00",
+    "dataset_size": 600,
+    "exported_campaigns": 60,
+    "inference_cost": "Zero-GPU / Static JSON Precomputed",
+    "metrics": {
+      "best_model": "LogisticRegression + TF-IDF",
+      "roc_auc": 0.8259,
+      "cv5_roc_auc_mean": 0.8799,
+      "cv5_roc_auc_std": 0.0236,
+      "f1_score": 0.7368,
+      "precision": 0.7424,
+      "recall": 0.7313,
+      "accuracy": 0.7348,
+      "qwk_adoption_speed": 0.6427,
+      "model_comparison": {
+        "logistic_regression_auc": 0.8259,
+        "gradient_boosting_auc": 0.786
+      }
+    },
+    "fairness_audit": {
+      "dog_avg_urgency": 52.0,
+      "cat_avg_urgency": 49.8,
+      "senior_avg_urgency": 88.6,
+      "non_senior_avg_urgency": 43.8,
+      "black_brown_coat_avg_urgency": 60.2,
+      "other_coat_avg_urgency": 42.4
+    },
+    "top_delay_drivers": [
+      {
+        "feature": "is_mixed_or_local",
+        "weight": 1.007,
+        "direction": "increases_delay_risk"
+      },
+      {
+        "feature": "PhotoAmt",
+        "weight": -0.87,
+        "direction": "faster_adoption"
+      },
+      {
+        "feature": "Health",
+        "weight": 0.768,
+        "direction": "increases_delay_risk"
+      },
+      {
+        "feature": "Age",
+        "weight": 0.758,
+        "direction": "increases_delay_risk"
+      },
+      {
+        "feature": "is_baby",
+        "weight": -0.748,
+        "direction": "faster_adoption"
+      },
+      {
+        "feature": "is_black_or_brown",
+        "weight": 0.644,
+        "direction": "increases_delay_risk"
+      },
+      {
+        "feature": "Color1_Yellow",
+        "weight": 0.639,
+        "direction": "increases_delay_risk"
+      },
+      {
+        "feature": "Breed1_Poodle",
+        "weight": 0.633,
+        "direction": "increases_delay_risk"
+      },
+      {
+        "feature": "Breed1_Shih Tzu",
+        "weight": -0.593,
+        "direction": "faster_adoption"
+      },
+      {
+        "feature": "Breed1_Domestic Long Hair",
+        "weight": 0.592,
+        "direction": "increases_delay_risk"
+      }
+    ]
+  },
+  "summary_stats": {
+    "total_goal_myr": 9375,
+    "total_raised_myr": 3955,
+    "overall_funding_pct": 42.2,
+    "avg_urgency_score": 70.9,
+    "critical_count": 22,
+    "high_count": 18,
+    "dogs_count": 25,
+    "cats_count": 35
+  },
+  "campaigns": [
+    {
+      "pet_id": "PF-0085",
+      "name": "Neko",
+      "species": "Cat",
+      "type_code": 2,
+      "age_months": 132,
+      "breed": "Domestic Long Hair",
+      "gender": "Male",
+      "color": "Black",
+      "health_status": "Serious Injury",
+      "vaccinated": true,
+      "dewormed": false,
+      "sterilized": false,
+      "quantity": 1,
+      "fee_myr": 0,
+      "photo_amt": 1,
+      "state": "Sarawak",
+      "shelter_name": "Kuching Animal Haven",
+      "description": "Neko is a 132-month-old black Domestic Long Hair cat cared for by Kuching Animal Haven in Sarawak. Sweet-natured soul rescued from a monsoon drain, very resilient. Rescued after a road accident with a leg fracture; requires urgent vet surgery and rehab. Requires deworming and flea/tick prevention. Needs spay/neuter sterilization support to prevent stray overpopulation. As a senior rescue, this sweet soul is often overlooked by adopters.",
+      "urgency_score": 99.9,
+      "urgency_tier": "Critical",
+      "donor_tags": [
+        "Cat Lover",
+        "Urgent Overlooked",
+        "Senior Hero",
+        "Medical Rescue",
+        "Black & Brown Champions",
+        "Sarawak Local"
+      ],
+      "similar_pet_ids": [
+        "PF-0390",
+        "PF-0064",
+        "PF-0209"
+      ],
+      "micro_goals": [
+        {
+          "id": "deworming",
+          "label": "Deworming & Flea Care",
+          "amount_myr": 15,
+          "reason": "Metadata indicates deworming needed",
+          "funded": true
+        },
+        {
+          "id": "sterilization",
+          "label": "Spay / Neuter Support",
+          "amount_myr": 60,
+          "reason": "Adult/young pet awaiting sterilization",
+          "funded": true
+        },
+        {
+          "id": "medical_urgent",
+          "label": "Urgent Vet Surgery & Rehab",
+          "amount_myr": 180,
+          "reason": "Serious injury / intensive medical care detected",
+          "funded": false
+        },
+        {
+          "id": "kibble",
+          "label": "Monthly Kibble & Shelter Care (1 pet)",
+          "amount_myr": 30,
+          "reason": "Baseline monthly nutrition & shelter upkeep",
+          "funded": true
+        }
+      ],
+      "total_goal_myr": 285,
+      "raised_myr": 170,
+      "funding_pct": 59.6
+    },
+    {
+      "pet_id": "PF-0023",
+      "name": "Kaya",
+      "species": "Dog",
+      "type_code": 1,
+      "age_months": 112,
+      "breed": "Mixed Breed (Kampung)",
+      "gender": "Male",
+      "color": "Cream",
+      "health_status": "Serious Injury",
+      "vaccinated": false,
+      "dewormed": true,
+      "sterilized": true,
+      "quantity": 1,
+      "fee_myr": 200,
+      "photo_amt": 1,
+      "state": "Perak",
+      "shelter_name": "Perak Stray Care Network",
+      "description": "Kaya is a 112-month-old cream Mixed Breed (Kampung) dog cared for by Perak Stray Care Network in Perak. Playful, curious, and great with other shelter buddies. Diagnosed with respiratory infection and dental trauma; needs immediate veterinary treatment. Still needs core vaccination shots before adoption. As a senior rescue, this sweet soul is often overlooked by adopters.",
+      "urgency_score": 99.9,
+      "urgency_tier": "Critical",
+      "donor_tags": [
+        "Dog Lover",
+        "Urgent Overlooked",
+        "Senior Hero",
+        "Medical Rescue",
+        "Perak Local"
+      ],
+      "similar_pet_ids": [
+        "PF-0568",
+        "PF-0545",
+        "PF-0338"
+      ],
+      "micro_goals": [
+        {
+          "id": "vaccination",
+          "label": "Core Vaccination",
+          "amount_myr": 25,
+          "reason": "Metadata indicates unvaccinated / unsure",
+          "funded": true
+        },
+        {
+          "id": "medical_urgent",
+          "label": "Urgent Vet Surgery & Rehab",
+          "amount_myr": 180,
+          "reason": "Serious injury / intensive medical care detected",
+          "funded": false
+        },
+        {
+          "id": "kibble",
+          "label": "Monthly Kibble & Shelter Care (1 pet)",
+          "amount_myr": 30,
+          "reason": "Baseline monthly nutrition & shelter upkeep",
+          "funded": true
+        }
+      ],
+      "total_goal_myr": 235,
+      "raised_myr": 185,
+      "funding_pct": 78.7
+    },
+    {
+      "pet_id": "PF-0568",
+      "name": "Bella",
+      "species": "Dog",
+      "type_code": 1,
+      "age_months": 111,
+      "breed": "Mixed Breed (Kampung)",
+      "gender": "Male",
+      "color": "Cream",
+      "health_status": "Serious Injury",
+      "vaccinated": true,
+      "dewormed": false,
+      "sterilized": false,
+      "quantity": 2,
+      "fee_myr": 150,
+      "photo_amt": 2,
+      "state": "Johor",
+      "shelter_name": "Johor Fur & Whiskers Aid",
+      "description": "Bella is a 111-month-old cream Mixed Breed (Kampung) dog cared for by Johor Fur & Whiskers Aid in Johor. Playful, curious, and great with other shelter buddies. Diagnosed with respiratory infection and dental trauma; needs immediate veterinary treatment. Requires deworming and flea/tick prevention. Needs spay/neuter sterilization support to prevent stray overpopulation. As a senior rescue, this sweet soul is often overlooked by adopters. Bonded group of 2 rescues needing daily kibble and shelter care.",
+      "urgency_score": 99.9,
+      "urgency_tier": "Critical",
+      "donor_tags": [
+        "Dog Lover",
+        "Urgent Overlooked",
+        "Senior Hero",
+        "Medical Rescue",
+        "Johor Local"
+      ],
+      "similar_pet_ids": [
+        "PF-0064",
+        "PF-0547",
+        "PF-0051"
+      ],
+      "micro_goals": [
+        {
+          "id": "deworming",
+          "label": "Deworming & Flea Care",
+          "amount_myr": 15,
+          "reason": "Metadata indicates deworming needed",
+          "funded": true
+        },
+        {
+          "id": "sterilization",
+          "label": "Spay / Neuter Support",
+          "amount_myr": 60,
+          "reason": "Adult/young pet awaiting sterilization",
+          "funded": false
+        },
+        {
+          "id": "medical_urgent",
+          "label": "Urgent Vet Surgery & Rehab",
+          "amount_myr": 180,
+          "reason": "Serious injury / intensive medical care detected",
+          "funded": false
+        },
+        {
+          "id": "kibble",
+          "label": "Monthly Kibble & Shelter Care (2 pets)",
+          "amount_myr": 60,
+          "reason": "Baseline monthly nutrition & shelter upkeep",
+          "funded": false
+        }
+      ],
+      "total_goal_myr": 315,
+      "raised_myr": 25,
+      "funding_pct": 7.9
+    },
+    {
+      "pet_id": "PF-0338",
+      "name": "Cici",
+      "species": "Cat",
+      "type_code": 2,
+      "age_months": 84,
+      "breed": "Ginger Tabby",
+      "gender": "Female",
+      "color": "Yellow",
+      "health_status": "Serious Injury",
+      "vaccinated": false,
+      "dewormed": true,
+      "sterilized": true,
+      "quantity": 3,
+      "fee_myr": 200,
+      "photo_amt": 0,
+      "state": "Johor",
+      "shelter_name": "Johor Fur & Whiskers Aid",
+      "description": "Cici is a 84-month-old yellow Ginger Tabby cat cared for by Johor Fur & Whiskers Aid in Johor. Energetic and friendly, enjoys belly rubs and human company. Suffering from severe mange and malnutrition; needs intensive medical care and supplements. Still needs core vaccination shots before adoption. As a senior rescue, this sweet soul is often overlooked by adopters. Bonded group of 3 rescues needing daily kibble and shelter care.",
+      "urgency_score": 99.9,
+      "urgency_tier": "Critical",
+      "donor_tags": [
+        "Cat Lover",
+        "Urgent Overlooked",
+        "Senior Hero",
+        "Medical Rescue",
+        "Johor Local"
+      ],
+      "similar_pet_ids": [
+        "PF-0447",
+        "PF-0064",
+        "PF-0568"
+      ],
+      "micro_goals": [
+        {
+          "id": "vaccination",
+          "label": "Core Vaccination",
+          "amount_myr": 25,
+          "reason": "Metadata indicates unvaccinated / unsure",
+          "funded": true
+        },
+        {
+          "id": "medical_urgent",
+          "label": "Urgent Vet Surgery & Rehab",
+          "amount_myr": 180,
+          "reason": "Serious injury / intensive medical care detected",
+          "funded": false
+        },
+        {
+          "id": "kibble",
+          "label": "Monthly Kibble & Shelter Care (3 pets)",
+          "amount_myr": 90,
+          "reason": "Baseline monthly nutrition & shelter upkeep",
+          "funded": false
+        }
+      ],
+      "total_goal_myr": 295,
+      "raised_myr": 60,
+      "funding_pct": 20.3
+    },
+    {
+      "pet_id": "PF-0051",
+      "name": "Cinnamon",
+      "species": "Dog",
+      "type_code": 1,
+      "age_months": 143,
+      "breed": "Mixed Breed (Kampung)",
+      "gender": "Male",
+      "color": "Golden",
+      "health_status": "Minor Injury",
+      "vaccinated": true,
+      "dewormed": false,
+      "sterilized": false,
+      "quantity": 1,
+      "fee_myr": 0,
+      "photo_amt": 1,
+      "state": "Pahang",
+      "shelter_name": "Kuantan Street Rescue",
+      "description": "Cinnamon is a 143-month-old golden Mixed Breed (Kampung) dog cared for by Kuantan Street Rescue in Pahang. Energetic and friendly, enjoys belly rubs and human company. Dealing with mild ear mites and tick fever recovery; needs vet checkup. Requires deworming and flea/tick prevention. Needs spay/neuter sterilization support to prevent stray overpopulation. As a senior rescue, this sweet soul is often overlooked by adopters.",
+      "urgency_score": 99.9,
+      "urgency_tier": "Critical",
+      "donor_tags": [
+        "Dog Lover",
+        "Urgent Overlooked",
+        "Senior Hero",
+        "Medical Rescue",
+        "Pahang Local"
+      ],
+      "similar_pet_ids": [
+        "PF-0390",
+        "PF-0568",
+        "PF-0547"
+      ],
+      "micro_goals": [
+        {
+          "id": "deworming",
+          "label": "Deworming & Flea Care",
+          "amount_myr": 15,
+          "reason": "Metadata indicates deworming needed",
+          "funded": true
+        },
+        {
+          "id": "sterilization",
+          "label": "Spay / Neuter Support",
+          "amount_myr": 60,
+          "reason": "Adult/young pet awaiting sterilization",
+          "funded": true
+        },
+        {
+          "id": "medical_minor",
+          "label": "Vet Checkup & Medication",
+          "amount_myr": 80,
+          "reason": "Minor injury / medical treatment detected",
+          "funded": false
+        },
+        {
+          "id": "kibble",
+          "label": "Monthly Kibble & Shelter Care (1 pet)",
+          "amount_myr": 30,
+          "reason": "Baseline monthly nutrition & shelter upkeep",
+          "funded": false
+        }
+      ],
+      "total_goal_myr": 185,
+      "raised_myr": 85,
+      "funding_pct": 45.9
+    },
+    {
+      "pet_id": "PF-0061",
+      "name": "Tofu",
+      "species": "Cat",
+      "type_code": 2,
+      "age_months": 105,
+      "breed": "Tuxedo",
+      "gender": "Female",
+      "color": "Brown",
+      "health_status": "Minor Injury",
+      "vaccinated": false,
+      "dewormed": true,
+      "sterilized": false,
+      "quantity": 1,
+      "fee_myr": 150,
+      "photo_amt": 2,
+      "state": "Sabah",
+      "shelter_name": "Sabah Paws Sanctuary",
+      "description": "Tofu is a 105-month-old brown Tuxedo cat cared for by Sabah Paws Sanctuary in Sabah. Playful, curious, and great with other shelter buddies. Has a minor paw injury from the street; requires wound dressing and antibiotics. Still needs core vaccination shots before adoption. Needs spay/neuter sterilization support to prevent stray overpopulation. As a senior rescue, this sweet soul is often overlooked by adopters.",
+      "urgency_score": 99.9,
+      "urgency_tier": "Critical",
+      "donor_tags": [
+        "Cat Lover",
+        "Urgent Overlooked",
+        "Senior Hero",
+        "Medical Rescue",
+        "Black & Brown Champions",
+        "Sabah Local"
+      ],
+      "similar_pet_ids": [
+        "PF-0243",
+        "PF-0474",
+        "PF-0116"
+      ],
+      "micro_goals": [
+        {
+          "id": "vaccination",
+          "label": "Core Vaccination",
+          "amount_myr": 25,
+          "reason": "Metadata indicates unvaccinated / unsure",
+          "funded": true
+        },
+        {
+          "id": "sterilization",
+          "label": "Spay / Neuter Support",
+          "amount_myr": 60,
+          "reason": "Adult/young pet awaiting sterilization",
+          "funded": true
+        },
+        {
+          "id": "medical_minor",
+          "label": "Vet Checkup & Medication",
+          "amount_myr": 80,
+          "reason": "Minor injury / medical treatment detected",
+          "funded": false
+        },
+        {
+          "id": "kibble",
+          "label": "Monthly Kibble & Shelter Care (1 pet)",
+          "amount_myr": 30,
+          "reason": "Baseline monthly nutrition & shelter upkeep",
+          "funded": false
+        }
+      ],
+      "total_goal_myr": 195,
+      "raised_myr": 100,
+      "funding_pct": 51.3
+    },
+    {
+      "pet_id": "PF-0116",
+      "name": "Boba",
+      "species": "Cat",
+      "type_code": 2,
+      "age_months": 76,
+      "breed": "Domestic Short Hair",
+      "gender": "Female",
+      "color": "Brown",
+      "health_status": "Minor Injury",
+      "vaccinated": false,
+      "dewormed": true,
+      "sterilized": false,
+      "quantity": 1,
+      "fee_myr": 0,
+      "photo_amt": 2,
+      "state": "Sarawak",
+      "shelter_name": "Kuching Animal Haven",
+      "description": "Boba is a 76-month-old brown Domestic Short Hair cat cared for by Kuching Animal Haven in Sarawak. Sweet-natured soul rescued from a monsoon drain, very resilient. Dealing with mild ear mites and tick fever recovery; needs vet checkup. Still needs core vaccination shots before adoption. Needs spay/neuter sterilization support to prevent stray overpopulation. As a senior rescue, this sweet soul is often overlooked by adopters.",
+      "urgency_score": 99.9,
+      "urgency_tier": "Critical",
+      "donor_tags": [
+        "Cat Lover",
+        "Urgent Overlooked",
+        "Senior Hero",
+        "Medical Rescue",
+        "Black & Brown Champions",
+        "Sarawak Local"
+      ],
+      "similar_pet_ids": [
+        "PF-0124",
+        "PF-0466",
+        "PF-0474"
+      ],
+      "micro_goals": [
+        {
+          "id": "vaccination",
+          "label": "Core Vaccination",
+          "amount_myr": 25,
+          "reason": "Metadata indicates unvaccinated / unsure",
+          "funded": true
+        },
+        {
+          "id": "deworming",
+          "label": "Deworming & Flea Care",
+          "amount_myr": 15,
+          "reason": "Mentioned in shelter notes",
+          "funded": true
+        },
+        {
+          "id": "sterilization",
+          "label": "Spay / Neuter Support",
+          "amount_myr": 60,
+          "reason": "Adult/young pet awaiting sterilization",
+          "funded": false
+        },
+        {
+          "id": "medical_minor",
+          "label": "Vet Checkup & Medication",
+          "amount_myr": 80,
+          "reason": "Minor injury / medical treatment detected",
+          "funded": false
+        },
+        {
+          "id": "kibble",
+          "label": "Monthly Kibble & Shelter Care (1 pet)",
+          "amount_myr": 30,
+          "reason": "Baseline monthly nutrition & shelter upkeep",
+          "funded": true
+        }
+      ],
+      "total_goal_myr": 210,
+      "raised_myr": 75,
+      "funding_pct": 35.7
+    },
+    {
+      "pet_id": "PF-0199",
+      "name": "Pandan",
+      "species": "Cat",
+      "type_code": 2,
+      "age_months": 72,
+      "breed": "Domestic Short Hair",
+      "gender": "Female",
+      "color": "Brown",
+      "health_status": "Minor Injury",
+      "vaccinated": false,
+      "dewormed": false,
+      "sterilized": true,
+      "quantity": 2,
+      "fee_myr": 0,
+      "photo_amt": 1,
+      "state": "Kuala Lumpur",
+      "shelter_name": "KL Street Paws Rescue",
+      "description": "Pandan is a 72-month-old brown Domestic Short Hair cat cared for by KL Street Paws Rescue in Kuala Lumpur. Loyal, calm, and house-trained; patiently waiting for a forever home. Dealing with mild ear mites and tick fever recovery; needs vet checkup. Still needs core vaccination shots before adoption. Requires deworming and flea/tick prevention. As a senior rescue, this sweet soul is often overlooked by adopters. Bonded group of 2 rescues needing daily kibble and shelter care.",
+      "urgency_score": 99.9,
+      "urgency_tier": "Critical",
+      "donor_tags": [
+        "Cat Lover",
+        "Urgent Overlooked",
+        "Senior Hero",
+        "Medical Rescue",
+        "Black & Brown Champions",
+        "Kuala Lumpur Local"
+      ],
+      "similar_pet_ids": [
+        "PF-0122",
+        "PF-0447",
+        "PF-0474"
+      ],
+      "micro_goals": [
+        {
+          "id": "vaccination",
+          "label": "Core Vaccination",
+          "amount_myr": 25,
+          "reason": "Metadata indicates unvaccinated / unsure",
+          "funded": true
+        },
+        {
+          "id": "deworming",
+          "label": "Deworming & Flea Care",
+          "amount_myr": 15,
+          "reason": "Metadata indicates deworming needed",
+          "funded": true
+        },
+        {
+          "id": "medical_minor",
+          "label": "Vet Checkup & Medication",
+          "amount_myr": 80,
+          "reason": "Minor injury / medical treatment detected",
+          "funded": false
+        },
+        {
+          "id": "kibble",
+          "label": "Monthly Kibble & Shelter Care (2 pets)",
+          "amount_myr": 60,
+          "reason": "Baseline monthly nutrition & shelter upkeep",
+          "funded": false
+        }
+      ],
+      "total_goal_myr": 180,
+      "raised_myr": 50,
+      "funding_pct": 27.8
+    },
+    {
+      "pet_id": "PF-0545",
+      "name": "Bruno",
+      "species": "Dog",
+      "type_code": 1,
+      "age_months": 100,
+      "breed": "Beagle",
+      "gender": "Female",
+      "color": "Golden",
+      "health_status": "Serious Injury",
+      "vaccinated": false,
+      "dewormed": true,
+      "sterilized": false,
+      "quantity": 1,
+      "fee_myr": 50,
+      "photo_amt": 0,
+      "state": "Kuala Lumpur",
+      "shelter_name": "KL Street Paws Rescue",
+      "description": "Bruno is a 100-month-old golden Beagle dog cared for by KL Street Paws Rescue in Kuala Lumpur. Energetic and friendly, enjoys belly rubs and human company. Diagnosed with respiratory infection and dental trauma; needs immediate veterinary treatment. Still needs core vaccination shots before adoption. Needs spay/neuter sterilization support to prevent stray overpopulation. As a senior rescue, this sweet soul is often overlooked by adopters.",
+      "urgency_score": 99.8,
+      "urgency_tier": "Critical",
+      "donor_tags": [
+        "Dog Lover",
+        "Urgent Overlooked",
+        "Senior Hero",
+        "Medical Rescue",
+        "Kuala Lumpur Local"
+      ],
+      "similar_pet_ids": [
+        "PF-0023",
+        "PF-0243",
+        "PF-0051"
+      ],
+      "micro_goals": [
+        {
+          "id": "vaccination",
+          "label": "Core Vaccination",
+          "amount_myr": 25,
+          "reason": "Metadata indicates unvaccinated / unsure",
+          "funded": true
+        },
+        {
+          "id": "sterilization",
+          "label": "Spay / Neuter Support",
+          "amount_myr": 60,
+          "reason": "Adult/young pet awaiting sterilization",
+          "funded": true
+        },
+        {
+          "id": "medical_urgent",
+          "label": "Urgent Vet Surgery & Rehab",
+          "amount_myr": 180,
+          "reason": "Serious injury / intensive medical care detected",
+          "funded": false
+        },
+        {
+          "id": "kibble",
+          "label": "Monthly Kibble & Shelter Care (1 pet)",
+          "amount_myr": 30,
+          "reason": "Baseline monthly nutrition & shelter upkeep",
+          "funded": true
+        }
+      ],
+      "total_goal_myr": 295,
+      "raised_myr": 135,
+      "funding_pct": 45.8
+    },
+    {
+      "pet_id": "PF-0315",
+      "name": "Buddy",
+      "species": "Dog",
+      "type_code": 1,
+      "age_months": 60,
+      "breed": "Mixed Breed (Kampung)",
+      "gender": "Female",
+      "color": "Black",
+      "health_status": "Serious Injury",
+      "vaccinated": false,
+      "dewormed": false,
+      "sterilized": false,
+      "quantity": 1,
+      "fee_myr": 0,
+      "photo_amt": 2,
+      "state": "Negeri Sembilan",
+      "shelter_name": "Seremban Rescue Collective",
+      "description": "Buddy is a 60-month-old black Mixed Breed (Kampung) dog cared for by Seremban Rescue Collective in Negeri Sembilan. Playful, curious, and great with other shelter buddies. Diagnosed with respiratory infection and dental trauma; needs immediate veterinary treatment. Still needs core vaccination shots before adoption. Requires deworming and flea/tick prevention. Needs spay/neuter sterilization support to prevent stray overpopulation.",
+      "urgency_score": 99.8,
+      "urgency_tier": "Critical",
+      "donor_tags": [
+        "Dog Lover",
+        "Urgent Overlooked",
+        "Medical Rescue",
+        "Black & Brown Champions",
+        "Negeri Sembilan Local"
+      ],
+      "similar_pet_ids": [
+        "PF-0196",
+        "PF-0390",
+        "PF-0585"
+      ],
+      "micro_goals": [
+        {
+          "id": "vaccination",
+          "label": "Core Vaccination",
+          "amount_myr": 25,
+          "reason": "Metadata indicates unvaccinated / unsure",
+          "funded": true
+        },
+        {
+          "id": "deworming",
+          "label": "Deworming & Flea Care",
+          "amount_myr": 15,
+          "reason": "Metadata indicates deworming needed",
+          "funded": true
+        },
+        {
+          "id": "sterilization",
+          "label": "Spay / Neuter Support",
+          "amount_myr": 60,
+          "reason": "Adult/young pet awaiting sterilization",
+          "funded": true
+        },
+        {
+          "id": "medical_urgent",
+          "label": "Urgent Vet Surgery & Rehab",
+          "amount_myr": 180,
+          "reason": "Serious injury / intensive medical care detected",
+          "funded": false
+        },
+        {
+          "id": "kibble",
+          "label": "Monthly Kibble & Shelter Care (1 pet)",
+          "amount_myr": 30,
+          "reason": "Baseline monthly nutrition & shelter upkeep",
+          "funded": true
+        }
+      ],
+      "total_goal_myr": 310,
+      "raised_myr": 195,
+      "funding_pct": 62.9
+    },
+    {
+      "pet_id": "PF-0390",
+      "name": "Spot",
+      "species": "Dog",
+      "type_code": 1,
+      "age_months": 144,
+      "breed": "Mixed Breed (Kampung)",
+      "gender": "Female",
+      "color": "Black",
+      "health_status": "Minor Injury",
+      "vaccinated": true,
+      "dewormed": false,
+      "sterilized": false,
+      "quantity": 1,
+      "fee_myr": 0,
+      "photo_amt": 4,
+      "state": "Sarawak",
+      "shelter_name": "Kuching Animal Haven",
+      "description": "Spot is a 144-month-old black Mixed Breed (Kampung) dog cared for by Kuching Animal Haven in Sarawak. Playful, curious, and great with other shelter buddies. Dealing with mild ear mites and tick fever recovery; needs vet checkup. Requires deworming and flea/tick prevention. Needs spay/neuter sterilization support to prevent stray overpopulation. As a senior rescue, this sweet soul is often overlooked by adopters.",
+      "urgency_score": 99.8,
+      "urgency_tier": "Critical",
+      "donor_tags": [
+        "Dog Lover",
+        "Urgent Overlooked",
+        "Senior Hero",
+        "Medical Rescue",
+        "Black & Brown Champions",
+        "Sarawak Local"
+      ],
+      "similar_pet_ids": [
+        "PF-0139",
+        "PF-0122",
+        "PF-0051"
+      ],
+      "micro_goals": [
+        {
+          "id": "deworming",
+          "label": "Deworming & Flea Care",
+          "amount_myr": 15,
+          "reason": "Metadata indicates deworming needed",
+          "funded": true
+        },
+        {
+          "id": "sterilization",
+          "label": "Spay / Neuter Support",
+          "amount_myr": 60,
+          "reason": "Adult/young pet awaiting sterilization",
+          "funded": true
+        },
+        {
+          "id": "medical_minor",
+          "label": "Vet Checkup & Medication",
+          "amount_myr": 80,
+          "reason": "Minor injury / medical treatment detected",
+          "funded": false
+        },
+        {
+          "id": "kibble",
+          "label": "Monthly Kibble & Shelter Care (1 pet)",
+          "amount_myr": 30,
+          "reason": "Baseline monthly nutrition & shelter upkeep",
+          "funded": true
+        }
+      ],
+      "total_goal_myr": 185,
+      "raised_myr": 110,
+      "funding_pct": 59.5
+    },
+    {
+      "pet_id": "PF-0139",
+      "name": "Choco",
+      "species": "Dog",
+      "type_code": 1,
+      "age_months": 125,
+      "breed": "Mixed Breed (Kampung)",
+      "gender": "Female",
+      "color": "Brown",
+      "health_status": "Minor Injury",
+      "vaccinated": false,
+      "dewormed": false,
+      "sterilized": true,
+      "quantity": 1,
+      "fee_myr": 0,
+      "photo_amt": 5,
+      "state": "Penang",
+      "shelter_name": "SPCA Penang Shelter",
+      "description": "Choco is a 125-month-old brown Mixed Breed (Kampung) dog cared for by SPCA Penang Shelter in Penang. Gentle and affectionate once comfortable, loves quiet afternoon naps. Has a minor paw injury from the street; requires wound dressing and antibiotics. Still needs core vaccination shots before adoption. Requires deworming and flea/tick prevention. As a senior rescue, this sweet soul is often overlooked by adopters.",
+      "urgency_score": 99.8,
+      "urgency_tier": "Critical",
+      "donor_tags": [
+        "Dog Lover",
+        "Urgent Overlooked",
+        "Senior Hero",
+        "Medical Rescue",
+        "Black & Brown Champions",
+        "Penang Local"
+      ],
+      "similar_pet_ids": [
+        "PF-0390",
+        "PF-0122",
+        "PF-0051"
+      ],
+      "micro_goals": [
+        {
+          "id": "vaccination",
+          "label": "Core Vaccination",
+          "amount_myr": 25,
+          "reason": "Metadata indicates unvaccinated / unsure",
+          "funded": true
+        },
+        {
+          "id": "deworming",
+          "label": "Deworming & Flea Care",
+          "amount_myr": 15,
+          "reason": "Metadata indicates deworming needed",
+          "funded": true
+        },
+        {
+          "id": "medical_minor",
+          "label": "Vet Checkup & Medication",
+          "amount_myr": 80,
+          "reason": "Minor injury / medical treatment detected",
+          "funded": false
+        },
+        {
+          "id": "kibble",
+          "label": "Monthly Kibble & Shelter Care (1 pet)",
+          "amount_myr": 30,
+          "reason": "Baseline monthly nutrition & shelter upkeep",
+          "funded": false
+        }
+      ],
+      "total_goal_myr": 150,
+      "raised_myr": 55,
+      "funding_pct": 36.7
+    },
+    {
+      "pet_id": "PF-0447",
+      "name": "Snowy",
+      "species": "Cat",
+      "type_code": 2,
+      "age_months": 120,
+      "breed": "Calico",
+      "gender": "Female",
+      "color": "Brown",
+      "health_status": "Minor Injury",
+      "vaccinated": false,
+      "dewormed": false,
+      "sterilized": false,
+      "quantity": 3,
+      "fee_myr": 100,
+      "photo_amt": 0,
+      "state": "Penang",
+      "shelter_name": "SPCA Penang Shelter",
+      "description": "Snowy is a 120-month-old brown Calico cat cared for by SPCA Penang Shelter in Penang. Shy at first due to street life, but warms up quickly with treats. Recovering from a minor skin infection and needs medicated bath plus vet follow-up. Still needs core vaccination shots before adoption. Requires deworming and flea/tick prevention. Needs spay/neuter sterilization support to prevent stray overpopulation. As a senior rescue, this sweet soul is often overlooked by adopters. Bonded group of 3 rescues needing daily kibble and shelter care.",
+      "urgency_score": 99.8,
+      "urgency_tier": "Critical",
+      "donor_tags": [
+        "Cat Lover",
+        "Urgent Overlooked",
+        "Senior Hero",
+        "Medical Rescue",
+        "Black & Brown Champions",
+        "Penang Local"
+      ],
+      "similar_pet_ids": [
+        "PF-0474",
+        "PF-0199",
+        "PF-0338"
+      ],
+      "micro_goals": [
+        {
+          "id": "vaccination",
+          "label": "Core Vaccination",
+          "amount_myr": 25,
+          "reason": "Metadata indicates unvaccinated / unsure",
+          "funded": true
+        },
+        {
+          "id": "deworming",
+          "label": "Deworming & Flea Care",
+          "amount_myr": 15,
+          "reason": "Metadata indicates deworming needed",
+          "funded": false
+        },
+        {
+          "id": "sterilization",
+          "label": "Spay / Neuter Support",
+          "amount_myr": 60,
+          "reason": "Adult/young pet awaiting sterilization",
+          "funded": false
+        },
+        {
+          "id": "medical_minor",
+          "label": "Vet Checkup & Medication",
+          "amount_myr": 80,
+          "reason": "Minor injury / medical treatment detected",
+          "funded": false
+        },
+        {
+          "id": "kibble",
+          "label": "Monthly Kibble & Shelter Care (3 pets)",
+          "amount_myr": 90,
+          "reason": "Baseline monthly nutrition & shelter upkeep",
+          "funded": false
+        }
+      ],
+      "total_goal_myr": 270,
+      "raised_myr": 35,
+      "funding_pct": 13.0
+    },
+    {
+      "pet_id": "PF-0243",
+      "name": "Raja",
+      "species": "Dog",
+      "type_code": 1,
+      "age_months": 112,
+      "breed": "Spitz Mix",
+      "gender": "Female",
+      "color": "Brown",
+      "health_status": "Minor Injury",
+      "vaccinated": false,
+      "dewormed": true,
+      "sterilized": false,
+      "quantity": 1,
+      "fee_myr": 50,
+      "photo_amt": 2,
+      "state": "Negeri Sembilan",
+      "shelter_name": "Seremban Rescue Collective",
+      "description": "Raja is a 112-month-old brown Spitz Mix dog cared for by Seremban Rescue Collective in Negeri Sembilan. Gentle and affectionate once comfortable, loves quiet afternoon naps. Has a minor paw injury from the street; requires wound dressing and antibiotics. Still needs core vaccination shots before adoption. Needs spay/neuter sterilization support to prevent stray overpopulation. As a senior rescue, this sweet soul is often overlooked by adopters.",
+      "urgency_score": 99.8,
+      "urgency_tier": "Critical",
+      "donor_tags": [
+        "Dog Lover",
+        "Urgent Overlooked",
+        "Senior Hero",
+        "Medical Rescue",
+        "Black & Brown Champions",
+        "Negeri Sembilan Local"
+      ],
+      "similar_pet_ids": [
+        "PF-0061",
+        "PF-0116",
+        "PF-0545"
+      ],
+      "micro_goals": [
+        {
+          "id": "vaccination",
+          "label": "Core Vaccination",
+          "amount_myr": 25,
+          "reason": "Metadata indicates unvaccinated / unsure",
+          "funded": true
+        },
+        {
+          "id": "sterilization",
+          "label": "Spay / Neuter Support",
+          "amount_myr": 60,
+          "reason": "Adult/young pet awaiting sterilization",
+          "funded": true
+        },
+        {
+          "id": "medical_minor",
+          "label": "Vet Checkup & Medication",
+          "amount_myr": 80,
+          "reason": "Minor injury / medical treatment detected",
+          "funded": false
+        },
+        {
+          "id": "kibble",
+          "label": "Monthly Kibble & Shelter Care (1 pet)",
+          "amount_myr": 30,
+          "reason": "Baseline monthly nutrition & shelter upkeep",
+          "funded": true
+        }
+      ],
+      "total_goal_myr": 195,
+      "raised_myr": 125,
+      "funding_pct": 64.1
+    },
+    {
+      "pet_id": "PF-0474",
+      "name": "Tofu",
+      "species": "Cat",
+      "type_code": 2,
+      "age_months": 72,
+      "breed": "Ginger Tabby",
+      "gender": "Female",
+      "color": "Brown",
+      "health_status": "Minor Injury",
+      "vaccinated": false,
+      "dewormed": true,
+      "sterilized": false,
+      "quantity": 2,
+      "fee_myr": 0,
+      "photo_amt": 1,
+      "state": "Sabah",
+      "shelter_name": "Sabah Paws Sanctuary",
+      "description": "Tofu is a 72-month-old brown Ginger Tabby cat cared for by Sabah Paws Sanctuary in Sabah. Shy at first due to street life, but warms up quickly with treats. Has a minor paw injury from the street; requires wound dressing and antibiotics. Still needs core vaccination shots before adoption. Needs spay/neuter sterilization support to prevent stray overpopulation. As a senior rescue, this sweet soul is often overlooked by adopters. Bonded group of 2 rescues needing daily kibble and shelter care.",
+      "urgency_score": 99.8,
+      "urgency_tier": "Critical",
+      "donor_tags": [
+        "Cat Lover",
+        "Urgent Overlooked",
+        "Senior Hero",
+        "Medical Rescue",
+        "Black & Brown Champions",
+        "Sabah Local"
+      ],
+      "similar_pet_ids": [
+        "PF-0447",
+        "PF-0116",
+        "PF-0199"
+      ],
+      "micro_goals": [
+        {
+          "id": "vaccination",
+          "label": "Core Vaccination",
+          "amount_myr": 25,
+          "reason": "Metadata indicates unvaccinated / unsure",
+          "funded": true
+        },
+        {
+          "id": "sterilization",
+          "label": "Spay / Neuter Support",
+          "amount_myr": 60,
+          "reason": "Adult/young pet awaiting sterilization",
+          "funded": true
+        },
+        {
+          "id": "medical_minor",
+          "label": "Vet Checkup & Medication",
+          "amount_myr": 80,
+          "reason": "Minor injury / medical treatment detected",
+          "funded": false
+        },
+        {
+          "id": "kibble",
+          "label": "Monthly Kibble & Shelter Care (2 pets)",
+          "amount_myr": 60,
+          "reason": "Baseline monthly nutrition & shelter upkeep",
+          "funded": false
+        }
+      ],
+      "total_goal_myr": 225,
+      "raised_myr": 115,
+      "funding_pct": 51.1
+    },
+    {
+      "pet_id": "PF-0122",
+      "name": "Lucky",
+      "species": "Dog",
+      "type_code": 1,
+      "age_months": 143,
+      "breed": "Mixed Breed (Kampung)",
+      "gender": "Female",
+      "color": "Black",
+      "health_status": "Healthy",
+      "vaccinated": false,
+      "dewormed": false,
+      "sterilized": true,
+      "quantity": 2,
+      "fee_myr": 0,
+      "photo_amt": 2,
+      "state": "Penang",
+      "shelter_name": "SPCA Penang Shelter",
+      "description": "Lucky is a 143-month-old black Mixed Breed (Kampung) dog cared for by SPCA Penang Shelter in Penang. Shy at first due to street life, but warms up quickly with treats. Cleared by our volunteer vet and eating well daily. Still needs core vaccination shots before adoption. Requires deworming and flea/tick prevention. As a senior rescue, this sweet soul is often overlooked by adopters. Bonded group of 2 rescues needing daily kibble and shelter care.",
+      "urgency_score": 99.8,
+      "urgency_tier": "Critical",
+      "donor_tags": [
+        "Dog Lover",
+        "Urgent Overlooked",
+        "Senior Hero",
+        "Black & Brown Champions",
+        "Penang Local"
+      ],
+      "similar_pet_ids": [
+        "PF-0199",
+        "PF-0390",
+        "PF-0139"
+      ],
+      "micro_goals": [
+        {
+          "id": "vaccination",
+          "label": "Core Vaccination",
+          "amount_myr": 25,
+          "reason": "Metadata indicates unvaccinated / unsure",
+          "funded": true
+        },
+        {
+          "id": "deworming",
+          "label": "Deworming & Flea Care",
+          "amount_myr": 15,
+          "reason": "Metadata indicates deworming needed",
+          "funded": false
+        },
+        {
+          "id": "kibble",
+          "label": "Monthly Kibble & Shelter Care (2 pets)",
+          "amount_myr": 60,
+          "reason": "Baseline monthly nutrition & shelter upkeep",
+          "funded": false
+        }
+      ],
+      "total_goal_myr": 100,
+      "raised_myr": 25,
+      "funding_pct": 25.0
+    },
+    {
+      "pet_id": "PF-0216",
+      "name": "Bobo",
+      "species": "Dog",
+      "type_code": 1,
+      "age_months": 106,
+      "breed": "Mixed Breed (Kampung)",
+      "gender": "Female",
+      "color": "Brown",
+      "health_status": "Healthy",
+      "vaccinated": true,
+      "dewormed": true,
+      "sterilized": false,
+      "quantity": 1,
+      "fee_myr": 0,
+      "photo_amt": 2,
+      "state": "Melaka",
+      "shelter_name": "Melaka Whiskers & Woofs",
+      "description": "Bobo is a 106-month-old brown Mixed Breed (Kampung) dog cared for by Melaka Whiskers & Woofs in Melaka. Sweet-natured soul rescued from a monsoon drain, very resilient. Cleared by our volunteer vet and eating well daily. Needs spay/neuter sterilization support to prevent stray overpopulation. As a senior rescue, this sweet soul is often overlooked by adopters.",
+      "urgency_score": 99.7,
+      "urgency_tier": "Critical",
+      "donor_tags": [
+        "Dog Lover",
+        "Urgent Overlooked",
+        "Senior Hero",
+        "Black & Brown Champions",
+        "Melaka Local"
+      ],
+      "similar_pet_ids": [
+        "PF-0466",
+        "PF-0116",
+        "PF-0282"
+      ],
+      "micro_goals": [
+        {
+          "id": "sterilization",
+          "label": "Spay / Neuter Support",
+          "amount_myr": 60,
+          "reason": "Adult/young pet awaiting sterilization",
+          "funded": false
+        },
+        {
+          "id": "kibble",
+          "label": "Monthly Kibble & Shelter Care (1 pet)",
+          "amount_myr": 30,
+          "reason": "Baseline monthly nutrition & shelter upkeep",
+          "funded": false
+        }
+      ],
+      "total_goal_myr": 90,
+      "raised_myr": 25,
+      "funding_pct": 27.8
+    },
+    {
+      "pet_id": "PF-0466",
+      "name": "Pandan",
+      "species": "Cat",
+      "type_code": 2,
+      "age_months": 94,
+      "breed": "Domestic Short Hair",
+      "gender": "Female",
+      "color": "Brown",
+      "health_status": "Healthy",
+      "vaccinated": false,
+      "dewormed": true,
+      "sterilized": true,
+      "quantity": 1,
+      "fee_myr": 50,
+      "photo_amt": 2,
+      "state": "Perak",
+      "shelter_name": "Perak Stray Care Network",
+      "description": "Pandan is a 94-month-old brown Domestic Short Hair cat cared for by Perak Stray Care Network in Perak. Gentle and affectionate once comfortable, loves quiet afternoon naps. Cleared by our volunteer vet and eating well daily. Still needs core vaccination shots before adoption. As a senior rescue, this sweet soul is often overlooked by adopters.",
+      "urgency_score": 99.7,
+      "urgency_tier": "Critical",
+      "donor_tags": [
+        "Cat Lover",
+        "Urgent Overlooked",
+        "Senior Hero",
+        "Black & Brown Champions",
+        "Perak Local"
+      ],
+      "similar_pet_ids": [
+        "PF-0216",
+        "PF-0116",
+        "PF-0061"
+      ],
+      "micro_goals": [
+        {
+          "id": "vaccination",
+          "label": "Core Vaccination",
+          "amount_myr": 25,
+          "reason": "Metadata indicates unvaccinated / unsure",
+          "funded": false
+        },
+        {
+          "id": "kibble",
+          "label": "Monthly Kibble & Shelter Care (1 pet)",
+          "amount_myr": 30,
+          "reason": "Baseline monthly nutrition & shelter upkeep",
+          "funded": false
+        }
+      ],
+      "total_goal_myr": 55,
+      "raised_myr": 10,
+      "funding_pct": 18.2
+    },
+    {
+      "pet_id": "PF-0064",
+      "name": "Teh Tarik",
+      "species": "Cat",
+      "type_code": 2,
+      "age_months": 133,
+      "breed": "Domestic Long Hair",
+      "gender": "Male",
+      "color": "Golden",
+      "health_status": "Serious Injury",
+      "vaccinated": true,
+      "dewormed": true,
+      "sterilized": false,
+      "quantity": 2,
+      "fee_myr": 200,
+      "photo_amt": 4,
+      "state": "Melaka",
+      "shelter_name": "Melaka Whiskers & Woofs",
+      "description": "Teh Tarik is a 133-month-old golden Domestic Long Hair cat cared for by Melaka Whiskers & Woofs in Melaka. Sweet-natured soul rescued from a monsoon drain, very resilient. Diagnosed with respiratory infection and dental trauma; needs immediate veterinary treatment. Needs spay/neuter sterilization support to prevent stray overpopulation. As a senior rescue, this sweet soul is often overlooked by adopters. Bonded group of 2 rescues needing daily kibble and shelter care.",
+      "urgency_score": 99.6,
+      "urgency_tier": "Critical",
+      "donor_tags": [
+        "Cat Lover",
+        "Urgent Overlooked",
+        "Senior Hero",
+        "Medical Rescue",
+        "Melaka Local"
+      ],
+      "similar_pet_ids": [
+        "PF-0568",
+        "PF-0338",
+        "PF-0124"
+      ],
+      "micro_goals": [
+        {
+          "id": "sterilization",
+          "label": "Spay / Neuter Support",
+          "amount_myr": 60,
+          "reason": "Adult/young pet awaiting sterilization",
+          "funded": true
+        },
+        {
+          "id": "medical_urgent",
+          "label": "Urgent Vet Surgery & Rehab",
+          "amount_myr": 180,
+          "reason": "Serious injury / intensive medical care detected",
+          "funded": false
+        },
+        {
+          "id": "kibble",
+          "label": "Monthly Kibble & Shelter Care (2 pets)",
+          "amount_myr": 60,
+          "reason": "Baseline monthly nutrition & shelter upkeep",
+          "funded": true
+        }
+      ],
+      "total_goal_myr": 300,
+      "raised_myr": 230,
+      "funding_pct": 76.7
+    },
+    {
+      "pet_id": "PF-0124",
+      "name": "Tiger",
+      "species": "Cat",
+      "type_code": 2,
+      "age_months": 103,
+      "breed": "Domestic Short Hair",
+      "gender": "Male",
+      "color": "Golden",
+      "health_status": "Serious Injury",
+      "vaccinated": false,
+      "dewormed": true,
+      "sterilized": false,
+      "quantity": 1,
+      "fee_myr": 50,
+      "photo_amt": 4,
+      "state": "Johor",
+      "shelter_name": "Johor Fur & Whiskers Aid",
+      "description": "Tiger is a 103-month-old golden Domestic Short Hair cat cared for by Johor Fur & Whiskers Aid in Johor. Energetic and friendly, enjoys belly rubs and human company. Diagnosed with respiratory infection and dental trauma; needs immediate veterinary treatment. Still needs core vaccination shots before adoption. Needs spay/neuter sterilization support to prevent stray overpopulation. As a senior rescue, this sweet soul is often overlooked by adopters.",
+      "urgency_score": 99.6,
+      "urgency_tier": "Critical",
+      "donor_tags": [
+        "Cat Lover",
+        "Urgent Overlooked",
+        "Senior Hero",
+        "Medical Rescue",
+        "Johor Local"
+      ],
+      "similar_pet_ids": [
+        "PF-0116",
+        "PF-0547",
+        "PF-0568"
+      ],
+      "micro_goals": [
+        {
+          "id": "vaccination",
+          "label": "Core Vaccination",
+          "amount_myr": 25,
+          "reason": "Metadata indicates unvaccinated / unsure",
+          "funded": true
+        },
+        {
+          "id": "sterilization",
+          "label": "Spay / Neuter Support",
+          "amount_myr": 60,
+          "reason": "Adult/young pet awaiting sterilization",
+          "funded": true
+        },
+        {
+          "id": "medical_urgent",
+          "label": "Urgent Vet Surgery & Rehab",
+          "amount_myr": 180,
+          "reason": "Serious injury / intensive medical care detected",
+          "funded": false
+        },
+        {
+          "id": "kibble",
+          "label": "Monthly Kibble & Shelter Care (1 pet)",
+          "amount_myr": 30,
+          "reason": "Baseline monthly nutrition & shelter upkeep",
+          "funded": false
+        }
+      ],
+      "total_goal_myr": 295,
+      "raised_myr": 85,
+      "funding_pct": 28.8
+    },
+    {
+      "pet_id": "PF-0196",
+      "name": "Daisy",
+      "species": "Dog",
+      "type_code": 1,
+      "age_months": 20,
+      "breed": "Mixed Breed (Kampung)",
+      "gender": "Female",
+      "color": "Yellow",
+      "health_status": "Serious Injury",
+      "vaccinated": false,
+      "dewormed": false,
+      "sterilized": true,
+      "quantity": 1,
+      "fee_myr": 0,
+      "photo_amt": 1,
+      "state": "Negeri Sembilan",
+      "shelter_name": "Seremban Rescue Collective",
+      "description": "Daisy is a 20-month-old yellow Mixed Breed (Kampung) dog cared for by Seremban Rescue Collective in Negeri Sembilan. Shy at first due to street life, but warms up quickly with treats. Suffering from severe mange and malnutrition; needs intensive medical care and supplements. Still needs core vaccination shots before adoption. Requires deworming and flea/tick prevention.",
+      "urgency_score": 99.6,
+      "urgency_tier": "Critical",
+      "donor_tags": [
+        "Dog Lover",
+        "Urgent Overlooked",
+        "Medical Rescue",
+        "Negeri Sembilan Local"
+      ],
+      "similar_pet_ids": [
+        "PF-0315",
+        "PF-0179",
+        "PF-0465"
+      ],
+      "micro_goals": [
+        {
+          "id": "vaccination",
+          "label": "Core Vaccination",
+          "amount_myr": 25,
+          "reason": "Metadata indicates unvaccinated / unsure",
+          "funded": true
+        },
+        {
+          "id": "deworming",
+          "label": "Deworming & Flea Care",
+          "amount_myr": 15,
+          "reason": "Metadata indicates deworming needed",
+          "funded": true
+        },
+        {
+          "id": "medical_urgent",
+          "label": "Urgent Vet Surgery & Rehab",
+          "amount_myr": 180,
+          "reason": "Serious injury / intensive medical care detected",
+          "funded": false
+        },
+        {
+          "id": "kibble",
+          "label": "Monthly Kibble & Shelter Care (1 pet)",
+          "amount_myr": 30,
+          "reason": "Baseline monthly nutrition & shelter upkeep",
+          "funded": true
+        }
+      ],
+      "total_goal_myr": 250,
+      "raised_myr": 90,
+      "funding_pct": 36.0
+    },
+    {
+      "pet_id": "PF-0547",
+      "name": "Nala",
+      "species": "Dog",
+      "type_code": 1,
+      "age_months": 81,
+      "breed": "Mixed Breed (Kampung)",
+      "gender": "Male",
+      "color": "Gray",
+      "health_status": "Minor Injury",
+      "vaccinated": false,
+      "dewormed": true,
+      "sterilized": false,
+      "quantity": 2,
+      "fee_myr": 0,
+      "photo_amt": 3,
+      "state": "Sarawak",
+      "shelter_name": "Kuching Animal Haven",
+      "description": "Nala is a 81-month-old gray Mixed Breed (Kampung) dog cared for by Kuching Animal Haven in Sarawak. Energetic and friendly, enjoys belly rubs and human company. Recovering from a minor skin infection and needs medicated bath plus vet follow-up. Still needs core vaccination shots before adoption. Needs spay/neuter sterilization support to prevent stray overpopulation. As a senior rescue, this sweet soul is often overlooked by adopters. Bonded group of 2 rescues needing daily kibble and shelter care.",
+      "urgency_score": 99.6,
+      "urgency_tier": "Critical",
+      "donor_tags": [
+        "Dog Lover",
+        "Urgent Overlooked",
+        "Senior Hero",
+        "Medical Rescue",
+        "Sarawak Local"
+      ],
+      "similar_pet_ids": [
+        "PF-0568",
+        "PF-0124",
+        "PF-0116"
+      ],
+      "micro_goals": [
+        {
+          "id": "vaccination",
+          "label": "Core Vaccination",
+          "amount_myr": 25,
+          "reason": "Metadata indicates unvaccinated / unsure",
+          "funded": true
+        },
+        {
+          "id": "sterilization",
+          "label": "Spay / Neuter Support",
+          "amount_myr": 60,
+          "reason": "Adult/young pet awaiting sterilization",
+          "funded": true
+        },
+        {
+          "id": "medical_minor",
+          "label": "Vet Checkup & Medication",
+          "amount_myr": 80,
+          "reason": "Minor injury / medical treatment detected",
+          "funded": true
+        },
+        {
+          "id": "kibble",
+          "label": "Monthly Kibble & Shelter Care (2 pets)",
+          "amount_myr": 60,
+          "reason": "Baseline monthly nutrition & shelter upkeep",
+          "funded": false
+        }
+      ],
+      "total_goal_myr": 225,
+      "raised_myr": 165,
+      "funding_pct": 73.3
+    },
+    {
+      "pet_id": "PF-0375",
+      "name": "Luna",
+      "species": "Cat",
+      "type_code": 2,
+      "age_months": 92,
+      "breed": "Ginger Tabby",
+      "gender": "Mixed Group",
+      "color": "Cream",
+      "health_status": "Healthy",
+      "vaccinated": true,
+      "dewormed": false,
+      "sterilized": true,
+      "quantity": 1,
+      "fee_myr": 150,
+      "photo_amt": 3,
+      "state": "Selangor",
+      "shelter_name": "PAWS Animal Welfare Selangor",
+      "description": "Luna is a 92-month-old cream Ginger Tabby cat cared for by PAWS Animal Welfare Selangor in Selangor. Shy at first due to street life, but warms up quickly with treats. Cleared by our volunteer vet and eating well daily. Requires deworming and flea/tick prevention. As a senior rescue, this sweet soul is often overlooked by adopters.",
+      "urgency_score": 74.6,
+      "urgency_tier": "High",
+      "donor_tags": [
+        "Cat Lover",
+        "Urgent Overlooked",
+        "Senior Hero",
+        "Selangor Local"
+      ],
+      "similar_pet_ids": [
+        "PF-0539",
+        "PF-0097",
+        "PF-0466"
+      ],
+      "micro_goals": [
+        {
+          "id": "deworming",
+          "label": "Deworming & Flea Care",
+          "amount_myr": 15,
+          "reason": "Metadata indicates deworming needed",
+          "funded": false
+        },
+        {
+          "id": "kibble",
+          "label": "Monthly Kibble & Shelter Care (1 pet)",
+          "amount_myr": 30,
+          "reason": "Baseline monthly nutrition & shelter upkeep",
+          "funded": false
+        }
+      ],
+      "total_goal_myr": 45,
+      "raised_myr": 10,
+      "funding_pct": 22.2
+    },
+    {
+      "pet_id": "PF-0282",
+      "name": "Kitty",
+      "species": "Cat",
+      "type_code": 2,
+      "age_months": 83,
+      "breed": "Persian",
+      "gender": "Female",
+      "color": "Black",
+      "health_status": "Healthy",
+      "vaccinated": true,
+      "dewormed": true,
+      "sterilized": false,
+      "quantity": 1,
+      "fee_myr": 0,
+      "photo_amt": 3,
+      "state": "Johor",
+      "shelter_name": "Johor Fur & Whiskers Aid",
+      "description": "Kitty is a 83-month-old black Persian cat cared for by Johor Fur & Whiskers Aid in Johor. Energetic and friendly, enjoys belly rubs and human company. Cleared by our volunteer vet and eating well daily. Needs spay/neuter sterilization support to prevent stray overpopulation. As a senior rescue, this sweet soul is often overlooked by adopters.",
+      "urgency_score": 74.4,
+      "urgency_tier": "High",
+      "donor_tags": [
+        "Cat Lover",
+        "Urgent Overlooked",
+        "Senior Hero",
+        "Black & Brown Champions",
+        "Johor Local"
+      ],
+      "similar_pet_ids": [
+        "PF-0216",
+        "PF-0116",
+        "PF-0097"
+      ],
+      "micro_goals": [
+        {
+          "id": "sterilization",
+          "label": "Spay / Neuter Support",
+          "amount_myr": 60,
+          "reason": "Adult/young pet awaiting sterilization",
+          "funded": false
+        },
+        {
+          "id": "kibble",
+          "label": "Monthly Kibble & Shelter Care (1 pet)",
+          "amount_myr": 30,
+          "reason": "Baseline monthly nutrition & shelter upkeep",
+          "funded": false
+        }
+      ],
+      "total_goal_myr": 90,
+      "raised_myr": 20,
+      "funding_pct": 22.2
+    },
+    {
+      "pet_id": "PF-0587",
+      "name": "Bella",
+      "species": "Dog",
+      "type_code": 1,
+      "age_months": 2,
+      "breed": "Mixed Breed (Kampung)",
+      "gender": "Female",
+      "color": "Yellow",
+      "health_status": "Healthy",
+      "vaccinated": false,
+      "dewormed": true,
+      "sterilized": false,
+      "quantity": 1,
+      "fee_myr": 0,
+      "photo_amt": 1,
+      "state": "Pahang",
+      "shelter_name": "Kuantan Street Rescue",
+      "description": "Bella is a 2-month-old yellow Mixed Breed (Kampung) dog cared for by Kuantan Street Rescue in Pahang. Shy at first due to street life, but warms up quickly with treats. Currently healthy and active with a good appetite. Still needs core vaccination shots before adoption.",
+      "urgency_score": 74.2,
+      "urgency_tier": "High",
+      "donor_tags": [
+        "Dog Lover",
+        "Urgent Overlooked",
+        "Pahang Local"
+      ],
+      "similar_pet_ids": [
+        "PF-0403",
+        "PF-0168",
+        "PF-0585"
+      ],
+      "micro_goals": [
+        {
+          "id": "vaccination",
+          "label": "Core Vaccination",
+          "amount_myr": 25,
+          "reason": "Metadata indicates unvaccinated / unsure",
+          "funded": true
+        },
+        {
+          "id": "kibble",
+          "label": "Monthly Kibble & Shelter Care (1 pet)",
+          "amount_myr": 30,
+          "reason": "Baseline monthly nutrition & shelter upkeep",
+          "funded": false
+        }
+      ],
+      "total_goal_myr": 55,
+      "raised_myr": 35,
+      "funding_pct": 63.6
+    },
+    {
+      "pet_id": "PF-0134",
+      "name": "Oyen",
+      "species": "Cat",
+      "type_code": 2,
+      "age_months": 25,
+      "breed": "Domestic Short Hair",
+      "gender": "Female",
+      "color": "Gray",
+      "health_status": "Healthy",
+      "vaccinated": false,
+      "dewormed": false,
+      "sterilized": false,
+      "quantity": 1,
+      "fee_myr": 0,
+      "photo_amt": 5,
+      "state": "Sabah",
+      "shelter_name": "Sabah Paws Sanctuary",
+      "description": "Oyen is a 25-month-old gray Domestic Short Hair cat cared for by Sabah Paws Sanctuary in Sabah. Energetic and friendly, enjoys belly rubs and human company. Cleared by our volunteer vet and eating well daily. Still needs core vaccination shots before adoption. Requires deworming and flea/tick prevention. Needs spay/neuter sterilization support to prevent stray overpopulation.",
+      "urgency_score": 73.8,
+      "urgency_tier": "High",
+      "donor_tags": [
+        "Cat Lover",
+        "Urgent Overlooked",
+        "Sabah Local"
+      ],
+      "similar_pet_ids": [
+        "PF-0524",
+        "PF-0581",
+        "PF-0066"
+      ],
+      "micro_goals": [
+        {
+          "id": "vaccination",
+          "label": "Core Vaccination",
+          "amount_myr": 25,
+          "reason": "Metadata indicates unvaccinated / unsure",
+          "funded": true
+        },
+        {
+          "id": "deworming",
+          "label": "Deworming & Flea Care",
+          "amount_myr": 15,
+          "reason": "Metadata indicates deworming needed",
+          "funded": true
+        },
+        {
+          "id": "sterilization",
+          "label": "Spay / Neuter Support",
+          "amount_myr": 60,
+          "reason": "Adult/young pet awaiting sterilization",
+          "funded": false
+        },
+        {
+          "id": "kibble",
+          "label": "Monthly Kibble & Shelter Care (1 pet)",
+          "amount_myr": 30,
+          "reason": "Baseline monthly nutrition & shelter upkeep",
+          "funded": true
+        }
+      ],
+      "total_goal_myr": 130,
+      "raised_myr": 75,
+      "funding_pct": 57.7
+    },
+    {
+      "pet_id": "PF-0168",
+      "name": "Nala",
+      "species": "Dog",
+      "type_code": 1,
+      "age_months": 2,
+      "breed": "Mixed Breed (Kampung)",
+      "gender": "Male",
+      "color": "Black",
+      "health_status": "Healthy",
+      "vaccinated": true,
+      "dewormed": true,
+      "sterilized": false,
+      "quantity": 1,
+      "fee_myr": 150,
+      "photo_amt": 3,
+      "state": "Sabah",
+      "shelter_name": "Sabah Paws Sanctuary",
+      "description": "Nala is a 2-month-old black Mixed Breed (Kampung) dog cared for by Sabah Paws Sanctuary in Sabah. Sweet-natured soul rescued from a monsoon drain, very resilient. Currently healthy and active with a good appetite.",
+      "urgency_score": 73.3,
+      "urgency_tier": "High",
+      "donor_tags": [
+        "Dog Lover",
+        "Urgent Overlooked",
+        "Black & Brown Champions",
+        "Sabah Local"
+      ],
+      "similar_pet_ids": [
+        "PF-0403",
+        "PF-0587",
+        "PF-0425"
+      ],
+      "micro_goals": [
+        {
+          "id": "kibble",
+          "label": "Monthly Kibble & Shelter Care (1 pet)",
+          "amount_myr": 30,
+          "reason": "Baseline monthly nutrition & shelter upkeep",
+          "funded": false
+        }
+      ],
+      "total_goal_myr": 30,
+      "raised_myr": 5,
+      "funding_pct": 16.7
+    },
+    {
+      "pet_id": "PF-0578",
+      "name": "Kitty",
+      "species": "Cat",
+      "type_code": 2,
+      "age_months": 18,
+      "breed": "Tabby",
+      "gender": "Female",
+      "color": "Black",
+      "health_status": "Healthy",
+      "vaccinated": false,
+      "dewormed": true,
+      "sterilized": true,
+      "quantity": 2,
+      "fee_myr": 200,
+      "photo_amt": 3,
+      "state": "Sabah",
+      "shelter_name": "Sabah Paws Sanctuary",
+      "description": "Kitty is a 18-month-old black Tabby cat cared for by Sabah Paws Sanctuary in Sabah. Energetic and friendly, enjoys belly rubs and human company. Currently healthy and active with a good appetite. Still needs core vaccination shots before adoption. Bonded group of 2 rescues needing daily kibble and shelter care.",
+      "urgency_score": 72.6,
+      "urgency_tier": "High",
+      "donor_tags": [
+        "Cat Lover",
+        "Urgent Overlooked",
+        "Black & Brown Champions",
+        "Sabah Local"
+      ],
+      "similar_pet_ids": [
+        "PF-0022",
+        "PF-0444",
+        "PF-0527"
+      ],
+      "micro_goals": [
+        {
+          "id": "vaccination",
+          "label": "Core Vaccination",
+          "amount_myr": 25,
+          "reason": "Metadata indicates unvaccinated / unsure",
+          "funded": true
+        },
+        {
+          "id": "kibble",
+          "label": "Monthly Kibble & Shelter Care (2 pets)",
+          "amount_myr": 60,
+          "reason": "Baseline monthly nutrition & shelter upkeep",
+          "funded": false
+        }
+      ],
+      "total_goal_myr": 85,
+      "raised_myr": 65,
+      "funding_pct": 76.5
+    },
+    {
+      "pet_id": "PF-0444",
+      "name": "Snowy",
+      "species": "Cat",
+      "type_code": 2,
+      "age_months": 67,
+      "breed": "Persian",
+      "gender": "Female",
+      "color": "Black",
+      "health_status": "Healthy",
+      "vaccinated": false,
+      "dewormed": false,
+      "sterilized": true,
+      "quantity": 1,
+      "fee_myr": 150,
+      "photo_amt": 2,
+      "state": "Johor",
+      "shelter_name": "Johor Fur & Whiskers Aid",
+      "description": "Snowy is a 67-month-old black Persian cat cared for by Johor Fur & Whiskers Aid in Johor. Loyal, calm, and house-trained; patiently waiting for a forever home. Currently healthy and active with a good appetite. Still needs core vaccination shots before adoption. Requires deworming and flea/tick prevention.",
+      "urgency_score": 72.2,
+      "urgency_tier": "High",
+      "donor_tags": [
+        "Cat Lover",
+        "Urgent Overlooked",
+        "Black & Brown Champions",
+        "Johor Local"
+      ],
+      "similar_pet_ids": [
+        "PF-0578",
+        "PF-0089",
+        "PF-0527"
+      ],
+      "micro_goals": [
+        {
+          "id": "vaccination",
+          "label": "Core Vaccination",
+          "amount_myr": 25,
+          "reason": "Metadata indicates unvaccinated / unsure",
+          "funded": true
+        },
+        {
+          "id": "deworming",
+          "label": "Deworming & Flea Care",
+          "amount_myr": 15,
+          "reason": "Metadata indicates deworming needed",
+          "funded": false
+        },
+        {
+          "id": "kibble",
+          "label": "Monthly Kibble & Shelter Care (1 pet)",
+          "amount_myr": 30,
+          "reason": "Baseline monthly nutrition & shelter upkeep",
+          "funded": false
+        }
+      ],
+      "total_goal_myr": 70,
+      "raised_myr": 25,
+      "funding_pct": 35.7
+    },
+    {
+      "pet_id": "PF-0138",
+      "name": "Ginger",
+      "species": "Cat",
+      "type_code": 2,
+      "age_months": 7,
+      "breed": "Domestic Short Hair",
+      "gender": "Female",
+      "color": "Brown",
+      "health_status": "Healthy",
+      "vaccinated": true,
+      "dewormed": true,
+      "sterilized": false,
+      "quantity": 1,
+      "fee_myr": 0,
+      "photo_amt": 5,
+      "state": "Sarawak",
+      "shelter_name": "Kuching Animal Haven",
+      "description": "Ginger is a 7-month-old brown Domestic Short Hair cat cared for by Kuching Animal Haven in Sarawak. Energetic and friendly, enjoys belly rubs and human company. Cleared by our volunteer vet and eating well daily. Needs spay/neuter sterilization support to prevent stray overpopulation.",
+      "urgency_score": 71.7,
+      "urgency_tier": "High",
+      "donor_tags": [
+        "Cat Lover",
+        "Urgent Overlooked",
+        "Black & Brown Champions",
+        "Sarawak Local"
+      ],
+      "similar_pet_ids": [
+        "PF-0524",
+        "PF-0134",
+        "PF-0216"
+      ],
+      "micro_goals": [
+        {
+          "id": "sterilization",
+          "label": "Spay / Neuter Support",
+          "amount_myr": 60,
+          "reason": "Adult/young pet awaiting sterilization",
+          "funded": false
+        },
+        {
+          "id": "kibble",
+          "label": "Monthly Kibble & Shelter Care (1 pet)",
+          "amount_myr": 30,
+          "reason": "Baseline monthly nutrition & shelter upkeep",
+          "funded": true
+        }
+      ],
+      "total_goal_myr": 90,
+      "raised_myr": 50,
+      "funding_pct": 55.6
+    },
+    {
+      "pet_id": "PF-0090",
+      "name": "Snowy",
+      "species": "Cat",
+      "type_code": 2,
+      "age_months": 16,
+      "breed": "Siamese",
+      "gender": "Mixed Group",
+      "color": "Black",
+      "health_status": "Minor Injury",
+      "vaccinated": false,
+      "dewormed": false,
+      "sterilized": false,
+      "quantity": 1,
+      "fee_myr": 0,
+      "photo_amt": 3,
+      "state": "Kuala Lumpur",
+      "shelter_name": "KL Street Paws Rescue",
+      "description": "Snowy is a 16-month-old black Siamese cat cared for by KL Street Paws Rescue in Kuala Lumpur. Energetic and friendly, enjoys belly rubs and human company. Recovering from a minor skin infection and needs medicated bath plus vet follow-up. Still needs core vaccination shots before adoption. Requires deworming and flea/tick prevention. Needs spay/neuter sterilization support to prevent stray overpopulation.",
+      "urgency_score": 71.6,
+      "urgency_tier": "High",
+      "donor_tags": [
+        "Cat Lover",
+        "Urgent Overlooked",
+        "Medical Rescue",
+        "Black & Brown Champions",
+        "Kuala Lumpur Local"
+      ],
+      "similar_pet_ids": [
+        "PF-0426",
+        "PF-0342",
+        "PF-0407"
+      ],
+      "micro_goals": [
+        {
+          "id": "vaccination",
+          "label": "Core Vaccination",
+          "amount_myr": 25,
+          "reason": "Metadata indicates unvaccinated / unsure",
+          "funded": false
+        },
+        {
+          "id": "deworming",
+          "label": "Deworming & Flea Care",
+          "amount_myr": 15,
+          "reason": "Metadata indicates deworming needed",
+          "funded": true
+        },
+        {
+          "id": "sterilization",
+          "label": "Spay / Neuter Support",
+          "amount_myr": 60,
+          "reason": "Adult/young pet awaiting sterilization",
+          "funded": false
+        },
+        {
+          "id": "medical_minor",
+          "label": "Vet Checkup & Medication",
+          "amount_myr": 80,
+          "reason": "Minor injury / medical treatment detected",
+          "funded": false
+        },
+        {
+          "id": "kibble",
+          "label": "Monthly Kibble & Shelter Care (1 pet)",
+          "amount_myr": 30,
+          "reason": "Baseline monthly nutrition & shelter upkeep",
+          "funded": false
+        }
+      ],
+      "total_goal_myr": 210,
+      "raised_myr": 15,
+      "funding_pct": 7.1
+    },
+    {
+      "pet_id": "PF-0581",
+      "name": "Pandan",
+      "species": "Cat",
+      "type_code": 2,
+      "age_months": 22,
+      "breed": "Domestic Short Hair",
+      "gender": "Male",
+      "color": "Yellow",
+      "health_status": "Healthy",
+      "vaccinated": false,
+      "dewormed": false,
+      "sterilized": false,
+      "quantity": 2,
+      "fee_myr": 0,
+      "photo_amt": 3,
+      "state": "Penang",
+      "shelter_name": "SPCA Penang Shelter",
+      "description": "Pandan is a 22-month-old yellow Domestic Short Hair cat cared for by SPCA Penang Shelter in Penang. Gentle and affectionate once comfortable, loves quiet afternoon naps. Currently healthy and active with a good appetite. Still needs core vaccination shots before adoption. Requires deworming and flea/tick prevention. Needs spay/neuter sterilization support to prevent stray overpopulation. Bonded group of 2 rescues needing daily kibble and shelter care.",
+      "urgency_score": 71.2,
+      "urgency_tier": "High",
+      "donor_tags": [
+        "Cat Lover",
+        "Urgent Overlooked",
+        "Penang Local"
+      ],
+      "similar_pet_ids": [
+        "PF-0134",
+        "PF-0089",
+        "PF-0407"
+      ],
+      "micro_goals": [
+        {
+          "id": "vaccination",
+          "label": "Core Vaccination",
+          "amount_myr": 25,
+          "reason": "Metadata indicates unvaccinated / unsure",
+          "funded": true
+        },
+        {
+          "id": "deworming",
+          "label": "Deworming & Flea Care",
+          "amount_myr": 15,
+          "reason": "Metadata indicates deworming needed",
+          "funded": true
+        },
+        {
+          "id": "sterilization",
+          "label": "Spay / Neuter Support",
+          "amount_myr": 60,
+          "reason": "Adult/young pet awaiting sterilization",
+          "funded": false
+        },
+        {
+          "id": "kibble",
+          "label": "Monthly Kibble & Shelter Care (2 pets)",
+          "amount_myr": 60,
+          "reason": "Baseline monthly nutrition & shelter upkeep",
+          "funded": false
+        }
+      ],
+      "total_goal_myr": 160,
+      "raised_myr": 90,
+      "funding_pct": 56.2
+    },
+    {
+      "pet_id": "PF-0179",
+      "name": "Teh Tarik",
+      "species": "Cat",
+      "type_code": 2,
+      "age_months": 12,
+      "breed": "Domestic Short Hair",
+      "gender": "Mixed Group",
+      "color": "Cream",
+      "health_status": "Serious Injury",
+      "vaccinated": true,
+      "dewormed": false,
+      "sterilized": true,
+      "quantity": 1,
+      "fee_myr": 0,
+      "photo_amt": 4,
+      "state": "Penang",
+      "shelter_name": "SPCA Penang Shelter",
+      "description": "Teh Tarik is a 12-month-old cream Domestic Short Hair cat cared for by SPCA Penang Shelter in Penang. Playful, curious, and great with other shelter buddies. Diagnosed with respiratory infection and dental trauma; needs immediate veterinary treatment. Requires deworming and flea/tick prevention.",
+      "urgency_score": 70.6,
+      "urgency_tier": "High",
+      "donor_tags": [
+        "Cat Lover",
+        "Urgent Overlooked",
+        "Medical Rescue",
+        "Penang Local"
+      ],
+      "similar_pet_ids": [
+        "PF-0196",
+        "PF-0465",
+        "PF-0450"
+      ],
+      "micro_goals": [
+        {
+          "id": "deworming",
+          "label": "Deworming & Flea Care",
+          "amount_myr": 15,
+          "reason": "Metadata indicates deworming needed",
+          "funded": true
+        },
+        {
+          "id": "medical_urgent",
+          "label": "Urgent Vet Surgery & Rehab",
+          "amount_myr": 180,
+          "reason": "Serious injury / intensive medical care detected",
+          "funded": false
+        },
+        {
+          "id": "kibble",
+          "label": "Monthly Kibble & Shelter Care (1 pet)",
+          "amount_myr": 30,
+          "reason": "Baseline monthly nutrition & shelter upkeep",
+          "funded": true
+        }
+      ],
+      "total_goal_myr": 225,
+      "raised_myr": 165,
+      "funding_pct": 73.3
+    },
+    {
+      "pet_id": "PF-0284",
+      "name": "Kaya",
+      "species": "Dog",
+      "type_code": 1,
+      "age_months": 41,
+      "breed": "Poodle",
+      "gender": "Male",
+      "color": "Yellow",
+      "health_status": "Minor Injury",
+      "vaccinated": true,
+      "dewormed": true,
+      "sterilized": true,
+      "quantity": 2,
+      "fee_myr": 0,
+      "photo_amt": 2,
+      "state": "Negeri Sembilan",
+      "shelter_name": "Seremban Rescue Collective",
+      "description": "Kaya is a 41-month-old yellow Poodle dog cared for by Seremban Rescue Collective in Negeri Sembilan. Gentle and affectionate once comfortable, loves quiet afternoon naps. Dealing with mild ear mites and tick fever recovery; needs vet checkup. Bonded group of 2 rescues needing daily kibble and shelter care.",
+      "urgency_score": 70.3,
+      "urgency_tier": "High",
+      "donor_tags": [
+        "Dog Lover",
+        "Urgent Overlooked",
+        "Medical Rescue",
+        "Negeri Sembilan Local"
+      ],
+      "similar_pet_ids": [
+        "PF-0539",
+        "PF-0338",
+        "PF-0196"
+      ],
+      "micro_goals": [
+        {
+          "id": "deworming",
+          "label": "Deworming & Flea Care",
+          "amount_myr": 15,
+          "reason": "Mentioned in shelter notes",
+          "funded": true
+        },
+        {
+          "id": "medical_minor",
+          "label": "Vet Checkup & Medication",
+          "amount_myr": 80,
+          "reason": "Minor injury / medical treatment detected",
+          "funded": false
+        },
+        {
+          "id": "kibble",
+          "label": "Monthly Kibble & Shelter Care (2 pets)",
+          "amount_myr": 60,
+          "reason": "Baseline monthly nutrition & shelter upkeep",
+          "funded": false
+        }
+      ],
+      "total_goal_myr": 155,
+      "raised_myr": 70,
+      "funding_pct": 45.2
+    },
+    {
+      "pet_id": "PF-0450",
+      "name": "Mochi",
+      "species": "Cat",
+      "type_code": 2,
+      "age_months": 2,
+      "breed": "Domestic Short Hair",
+      "gender": "Male",
+      "color": "Cream",
+      "health_status": "Minor Injury",
+      "vaccinated": false,
+      "dewormed": true,
+      "sterilized": false,
+      "quantity": 1,
+      "fee_myr": 100,
+      "photo_amt": 1,
+      "state": "Johor",
+      "shelter_name": "Johor Fur & Whiskers Aid",
+      "description": "Mochi is a 2-month-old cream Domestic Short Hair cat cared for by Johor Fur & Whiskers Aid in Johor. Shy at first due to street life, but warms up quickly with treats. Has a minor paw injury from the street; requires wound dressing and antibiotics. Still needs core vaccination shots before adoption.",
+      "urgency_score": 70.2,
+      "urgency_tier": "High",
+      "donor_tags": [
+        "Cat Lover",
+        "Urgent Overlooked",
+        "Medical Rescue",
+        "Johor Local"
+      ],
+      "similar_pet_ids": [
+        "PF-0403",
+        "PF-0425",
+        "PF-0124"
+      ],
+      "micro_goals": [
+        {
+          "id": "vaccination",
+          "label": "Core Vaccination",
+          "amount_myr": 25,
+          "reason": "Metadata indicates unvaccinated / unsure",
+          "funded": true
+        },
+        {
+          "id": "medical_minor",
+          "label": "Vet Checkup & Medication",
+          "amount_myr": 80,
+          "reason": "Minor injury / medical treatment detected",
+          "funded": false
+        },
+        {
+          "id": "kibble",
+          "label": "Monthly Kibble & Shelter Care (1 pet)",
+          "amount_myr": 30,
+          "reason": "Baseline monthly nutrition & shelter upkeep",
+          "funded": true
+        }
+      ],
+      "total_goal_myr": 135,
+      "raised_myr": 85,
+      "funding_pct": 63.0
+    },
+    {
+      "pet_id": "PF-0524",
+      "name": "Neko",
+      "species": "Cat",
+      "type_code": 2,
+      "age_months": 7,
+      "breed": "Domestic Short Hair",
+      "gender": "Male",
+      "color": "Black",
+      "health_status": "Healthy",
+      "vaccinated": false,
+      "dewormed": true,
+      "sterilized": false,
+      "quantity": 1,
+      "fee_myr": 0,
+      "photo_amt": 5,
+      "state": "Melaka",
+      "shelter_name": "Melaka Whiskers & Woofs",
+      "description": "Neko is a 7-month-old black Domestic Short Hair cat cared for by Melaka Whiskers & Woofs in Melaka. Sweet-natured soul rescued from a monsoon drain, very resilient. Cleared by our volunteer vet and eating well daily. Still needs core vaccination shots before adoption. Needs spay/neuter sterilization support to prevent stray overpopulation.",
+      "urgency_score": 70.0,
+      "urgency_tier": "High",
+      "donor_tags": [
+        "Cat Lover",
+        "Urgent Overlooked",
+        "Black & Brown Champions",
+        "Melaka Local"
+      ],
+      "similar_pet_ids": [
+        "PF-0138",
+        "PF-0066",
+        "PF-0134"
+      ],
+      "micro_goals": [
+        {
+          "id": "vaccination",
+          "label": "Core Vaccination",
+          "amount_myr": 25,
+          "reason": "Metadata indicates unvaccinated / unsure",
+          "funded": false
+        },
+        {
+          "id": "sterilization",
+          "label": "Spay / Neuter Support",
+          "amount_myr": 60,
+          "reason": "Adult/young pet awaiting sterilization",
+          "funded": false
+        },
+        {
+          "id": "kibble",
+          "label": "Monthly Kibble & Shelter Care (1 pet)",
+          "amount_myr": 30,
+          "reason": "Baseline monthly nutrition & shelter upkeep",
+          "funded": false
+        }
+      ],
+      "total_goal_myr": 115,
+      "raised_myr": 20,
+      "funding_pct": 17.4
+    },
+    {
+      "pet_id": "PF-0342",
+      "name": "Coco",
+      "species": "Dog",
+      "type_code": 1,
+      "age_months": 61,
+      "breed": "Beagle",
+      "gender": "Male",
+      "color": "Cream",
+      "health_status": "Minor Injury",
+      "vaccinated": false,
+      "dewormed": false,
+      "sterilized": false,
+      "quantity": 1,
+      "fee_myr": 0,
+      "photo_amt": 2,
+      "state": "Melaka",
+      "shelter_name": "Melaka Whiskers & Woofs",
+      "description": "Coco is a 61-month-old cream Beagle dog cared for by Melaka Whiskers & Woofs in Melaka. Playful, curious, and great with other shelter buddies. Has a minor paw injury from the street; requires wound dressing and antibiotics. Still needs core vaccination shots before adoption. Requires deworming and flea/tick prevention. Needs spay/neuter sterilization support to prevent stray overpopulation.",
+      "urgency_score": 69.4,
+      "urgency_tier": "High",
+      "donor_tags": [
+        "Dog Lover",
+        "Medical Rescue",
+        "Melaka Local"
+      ],
+      "similar_pet_ids": [
+        "PF-0407",
+        "PF-0300",
+        "PF-0090"
+      ],
+      "micro_goals": [
+        {
+          "id": "vaccination",
+          "label": "Core Vaccination",
+          "amount_myr": 25,
+          "reason": "Metadata indicates unvaccinated / unsure",
+          "funded": true
+        },
+        {
+          "id": "deworming",
+          "label": "Deworming & Flea Care",
+          "amount_myr": 15,
+          "reason": "Metadata indicates deworming needed",
+          "funded": true
+        },
+        {
+          "id": "sterilization",
+          "label": "Spay / Neuter Support",
+          "amount_myr": 60,
+          "reason": "Adult/young pet awaiting sterilization",
+          "funded": false
+        },
+        {
+          "id": "medical_minor",
+          "label": "Vet Checkup & Medication",
+          "amount_myr": 80,
+          "reason": "Minor injury / medical treatment detected",
+          "funded": false
+        },
+        {
+          "id": "kibble",
+          "label": "Monthly Kibble & Shelter Care (1 pet)",
+          "amount_myr": 30,
+          "reason": "Baseline monthly nutrition & shelter upkeep",
+          "funded": false
+        }
+      ],
+      "total_goal_myr": 210,
+      "raised_myr": 40,
+      "funding_pct": 19.0
+    },
+    {
+      "pet_id": "PF-0219",
+      "name": "Oreo",
+      "species": "Cat",
+      "type_code": 2,
+      "age_months": 114,
+      "breed": "Tuxedo",
+      "gender": "Female",
+      "color": "Gray",
+      "health_status": "Healthy",
+      "vaccinated": false,
+      "dewormed": true,
+      "sterilized": false,
+      "quantity": 2,
+      "fee_myr": 0,
+      "photo_amt": 5,
+      "state": "Negeri Sembilan",
+      "shelter_name": "Seremban Rescue Collective",
+      "description": "Oreo is a 114-month-old gray Tuxedo cat cared for by Seremban Rescue Collective in Negeri Sembilan. Energetic and friendly, enjoys belly rubs and human company. Cleared by our volunteer vet and eating well daily. Still needs core vaccination shots before adoption. Needs spay/neuter sterilization support to prevent stray overpopulation. As a senior rescue, this sweet soul is often overlooked by adopters. Bonded group of 2 rescues needing daily kibble and shelter care.",
+      "urgency_score": 69.2,
+      "urgency_tier": "High",
+      "donor_tags": [
+        "Cat Lover",
+        "Senior Hero",
+        "Negeri Sembilan Local"
+      ],
+      "similar_pet_ids": [
+        "PF-0474",
+        "PF-0547",
+        "PF-0447"
+      ],
+      "micro_goals": [
+        {
+          "id": "vaccination",
+          "label": "Core Vaccination",
+          "amount_myr": 25,
+          "reason": "Metadata indicates unvaccinated / unsure",
+          "funded": true
+        },
+        {
+          "id": "sterilization",
+          "label": "Spay / Neuter Support",
+          "amount_myr": 60,
+          "reason": "Adult/young pet awaiting sterilization",
+          "funded": false
+        },
+        {
+          "id": "kibble",
+          "label": "Monthly Kibble & Shelter Care (2 pets)",
+          "amount_myr": 60,
+          "reason": "Baseline monthly nutrition & shelter upkeep",
+          "funded": false
+        }
+      ],
+      "total_goal_myr": 145,
+      "raised_myr": 75,
+      "funding_pct": 51.7
+    },
+    {
+      "pet_id": "PF-0097",
+      "name": "Neko",
+      "species": "Cat",
+      "type_code": 2,
+      "age_months": 84,
+      "breed": "Ginger Tabby",
+      "gender": "Male",
+      "color": "White",
+      "health_status": "Healthy",
+      "vaccinated": false,
+      "dewormed": true,
+      "sterilized": false,
+      "quantity": 1,
+      "fee_myr": 0,
+      "photo_amt": 2,
+      "state": "Perak",
+      "shelter_name": "Perak Stray Care Network",
+      "description": "Neko is a 84-month-old white Ginger Tabby cat cared for by Perak Stray Care Network in Perak. Playful, curious, and great with other shelter buddies. Cleared by our volunteer vet and eating well daily. Still needs core vaccination shots before adoption. Needs spay/neuter sterilization support to prevent stray overpopulation. As a senior rescue, this sweet soul is often overlooked by adopters.",
+      "urgency_score": 69.2,
+      "urgency_tier": "High",
+      "donor_tags": [
+        "Cat Lover",
+        "Senior Hero",
+        "Perak Local"
+      ],
+      "similar_pet_ids": [
+        "PF-0209",
+        "PF-0219",
+        "PF-0474"
+      ],
+      "micro_goals": [
+        {
+          "id": "vaccination",
+          "label": "Core Vaccination",
+          "amount_myr": 25,
+          "reason": "Metadata indicates unvaccinated / unsure",
+          "funded": false
+        },
+        {
+          "id": "sterilization",
+          "label": "Spay / Neuter Support",
+          "amount_myr": 60,
+          "reason": "Adult/young pet awaiting sterilization",
+          "funded": false
+        },
+        {
+          "id": "kibble",
+          "label": "Monthly Kibble & Shelter Care (1 pet)",
+          "amount_myr": 30,
+          "reason": "Baseline monthly nutrition & shelter upkeep",
+          "funded": false
+        }
+      ],
+      "total_goal_myr": 115,
+      "raised_myr": 10,
+      "funding_pct": 8.7
+    },
+    {
+      "pet_id": "PF-0527",
+      "name": "Bobo",
+      "species": "Dog",
+      "type_code": 1,
+      "age_months": 51,
+      "breed": "Shih Tzu",
+      "gender": "Female",
+      "color": "Brown",
+      "health_status": "Healthy",
+      "vaccinated": false,
+      "dewormed": true,
+      "sterilized": true,
+      "quantity": 1,
+      "fee_myr": 150,
+      "photo_amt": 3,
+      "state": "Selangor",
+      "shelter_name": "PAWS Animal Welfare Selangor",
+      "description": "Bobo is a 51-month-old brown Shih Tzu dog cared for by PAWS Animal Welfare Selangor in Selangor. Shy at first due to street life, but warms up quickly with treats. Cleared by our volunteer vet and eating well daily. Still needs core vaccination shots before adoption.",
+      "urgency_score": 69.1,
+      "urgency_tier": "High",
+      "donor_tags": [
+        "Dog Lover",
+        "Black & Brown Champions",
+        "Selangor Local"
+      ],
+      "similar_pet_ids": [
+        "PF-0578",
+        "PF-0224",
+        "PF-0148"
+      ],
+      "micro_goals": [
+        {
+          "id": "vaccination",
+          "label": "Core Vaccination",
+          "amount_myr": 25,
+          "reason": "Metadata indicates unvaccinated / unsure",
+          "funded": true
+        },
+        {
+          "id": "kibble",
+          "label": "Monthly Kibble & Shelter Care (1 pet)",
+          "amount_myr": 30,
+          "reason": "Baseline monthly nutrition & shelter upkeep",
+          "funded": false
+        }
+      ],
+      "total_goal_myr": 55,
+      "raised_myr": 25,
+      "funding_pct": 45.5
+    },
+    {
+      "pet_id": "PF-0066",
+      "name": "Whiskers",
+      "species": "Cat",
+      "type_code": 2,
+      "age_months": 14,
+      "breed": "Domestic Short Hair",
+      "gender": "Male",
+      "color": "Black",
+      "health_status": "Healthy",
+      "vaccinated": false,
+      "dewormed": false,
+      "sterilized": true,
+      "quantity": 1,
+      "fee_myr": 0,
+      "photo_amt": 5,
+      "state": "Pahang",
+      "shelter_name": "Kuantan Street Rescue",
+      "description": "Whiskers is a 14-month-old black Domestic Short Hair cat cared for by Kuantan Street Rescue in Pahang. Playful, curious, and great with other shelter buddies. Cleared by our volunteer vet and eating well daily. Still needs core vaccination shots before adoption. Requires deworming and flea/tick prevention.",
+      "urgency_score": 49.8,
+      "urgency_tier": "Moderate",
+      "donor_tags": [
+        "Cat Lover",
+        "Black & Brown Champions",
+        "Pahang Local"
+      ],
+      "similar_pet_ids": [
+        "PF-0524",
+        "PF-0134",
+        "PF-0090"
+      ],
+      "micro_goals": [
+        {
+          "id": "vaccination",
+          "label": "Core Vaccination",
+          "amount_myr": 25,
+          "reason": "Metadata indicates unvaccinated / unsure",
+          "funded": true
+        },
+        {
+          "id": "deworming",
+          "label": "Deworming & Flea Care",
+          "amount_myr": 15,
+          "reason": "Metadata indicates deworming needed",
+          "funded": true
+        },
+        {
+          "id": "kibble",
+          "label": "Monthly Kibble & Shelter Care (1 pet)",
+          "amount_myr": 30,
+          "reason": "Baseline monthly nutrition & shelter upkeep",
+          "funded": false
+        }
+      ],
+      "total_goal_myr": 70,
+      "raised_myr": 55,
+      "funding_pct": 78.6
+    },
+    {
+      "pet_id": "PF-0391",
+      "name": "Bruno",
+      "species": "Dog",
+      "type_code": 1,
+      "age_months": 4,
+      "breed": "Golden Retriever",
+      "gender": "Female",
+      "color": "Black",
+      "health_status": "Serious Injury",
+      "vaccinated": false,
+      "dewormed": true,
+      "sterilized": false,
+      "quantity": 1,
+      "fee_myr": 0,
+      "photo_amt": 3,
+      "state": "Johor",
+      "shelter_name": "Johor Fur & Whiskers Aid",
+      "description": "Bruno is a 4-month-old black Golden Retriever dog cared for by Johor Fur & Whiskers Aid in Johor. Sweet-natured soul rescued from a monsoon drain, very resilient. Suffering from severe mange and malnutrition; needs intensive medical care and supplements. Still needs core vaccination shots before adoption.",
+      "urgency_score": 49.7,
+      "urgency_tier": "Moderate",
+      "donor_tags": [
+        "Dog Lover",
+        "Medical Rescue",
+        "Black & Brown Champions",
+        "Johor Local"
+      ],
+      "similar_pet_ids": [
+        "PF-0465",
+        "PF-0585",
+        "PF-0297"
+      ],
+      "micro_goals": [
+        {
+          "id": "vaccination",
+          "label": "Core Vaccination",
+          "amount_myr": 25,
+          "reason": "Metadata indicates unvaccinated / unsure",
+          "funded": true
+        },
+        {
+          "id": "medical_urgent",
+          "label": "Urgent Vet Surgery & Rehab",
+          "amount_myr": 180,
+          "reason": "Serious injury / intensive medical care detected",
+          "funded": false
+        },
+        {
+          "id": "kibble",
+          "label": "Monthly Kibble & Shelter Care (1 pet)",
+          "amount_myr": 30,
+          "reason": "Baseline monthly nutrition & shelter upkeep",
+          "funded": false
+        }
+      ],
+      "total_goal_myr": 235,
+      "raised_myr": 50,
+      "funding_pct": 21.3
+    },
+    {
+      "pet_id": "PF-0585",
+      "name": "Bruno",
+      "species": "Dog",
+      "type_code": 1,
+      "age_months": 1,
+      "breed": "Golden Retriever",
+      "gender": "Female",
+      "color": "Black",
+      "health_status": "Minor Injury",
+      "vaccinated": false,
+      "dewormed": false,
+      "sterilized": false,
+      "quantity": 1,
+      "fee_myr": 0,
+      "photo_amt": 2,
+      "state": "Sarawak",
+      "shelter_name": "Kuching Animal Haven",
+      "description": "Bruno is a 1-month-old black Golden Retriever dog cared for by Kuching Animal Haven in Sarawak. Playful, curious, and great with other shelter buddies. Has a minor paw injury from the street; requires wound dressing and antibiotics. Still needs core vaccination shots before adoption. Requires deworming and flea/tick prevention.",
+      "urgency_score": 49.3,
+      "urgency_tier": "Moderate",
+      "donor_tags": [
+        "Dog Lover",
+        "Medical Rescue",
+        "Black & Brown Champions",
+        "Sarawak Local"
+      ],
+      "similar_pet_ids": [
+        "PF-0315",
+        "PF-0587",
+        "PF-0391"
+      ],
+      "micro_goals": [
+        {
+          "id": "vaccination",
+          "label": "Core Vaccination",
+          "amount_myr": 25,
+          "reason": "Metadata indicates unvaccinated / unsure",
+          "funded": true
+        },
+        {
+          "id": "deworming",
+          "label": "Deworming & Flea Care",
+          "amount_myr": 15,
+          "reason": "Metadata indicates deworming needed",
+          "funded": true
+        },
+        {
+          "id": "medical_minor",
+          "label": "Vet Checkup & Medication",
+          "amount_myr": 80,
+          "reason": "Minor injury / medical treatment detected",
+          "funded": false
+        },
+        {
+          "id": "kibble",
+          "label": "Monthly Kibble & Shelter Care (1 pet)",
+          "amount_myr": 30,
+          "reason": "Baseline monthly nutrition & shelter upkeep",
+          "funded": false
+        }
+      ],
+      "total_goal_myr": 150,
+      "raised_myr": 40,
+      "funding_pct": 26.7
+    },
+    {
+      "pet_id": "PF-0209",
+      "name": "Neko",
+      "species": "Cat",
+      "type_code": 2,
+      "age_months": 104,
+      "breed": "Tabby",
+      "gender": "Male",
+      "color": "Golden",
+      "health_status": "Healthy",
+      "vaccinated": true,
+      "dewormed": false,
+      "sterilized": false,
+      "quantity": 1,
+      "fee_myr": 0,
+      "photo_amt": 2,
+      "state": "Penang",
+      "shelter_name": "SPCA Penang Shelter",
+      "description": "Neko is a 104-month-old golden Tabby cat cared for by SPCA Penang Shelter in Penang. Gentle and affectionate once comfortable, loves quiet afternoon naps. Cleared by our volunteer vet and eating well daily. Requires deworming and flea/tick prevention. Needs spay/neuter sterilization support to prevent stray overpopulation. As a senior rescue, this sweet soul is often overlooked by adopters.",
+      "urgency_score": 48.9,
+      "urgency_tier": "Moderate",
+      "donor_tags": [
+        "Cat Lover",
+        "Senior Hero",
+        "Penang Local"
+      ],
+      "similar_pet_ids": [
+        "PF-0097",
+        "PF-0051",
+        "PF-0085"
+      ],
+      "micro_goals": [
+        {
+          "id": "deworming",
+          "label": "Deworming & Flea Care",
+          "amount_myr": 15,
+          "reason": "Metadata indicates deworming needed",
+          "funded": true
+        },
+        {
+          "id": "sterilization",
+          "label": "Spay / Neuter Support",
+          "amount_myr": 60,
+          "reason": "Adult/young pet awaiting sterilization",
+          "funded": false
+        },
+        {
+          "id": "kibble",
+          "label": "Monthly Kibble & Shelter Care (1 pet)",
+          "amount_myr": 30,
+          "reason": "Baseline monthly nutrition & shelter upkeep",
+          "funded": false
+        }
+      ],
+      "total_goal_myr": 105,
+      "raised_myr": 20,
+      "funding_pct": 19.0
+    },
+    {
+      "pet_id": "PF-0109",
+      "name": "Coco",
+      "species": "Dog",
+      "type_code": 1,
+      "age_months": 58,
+      "breed": "Beagle",
+      "gender": "Female",
+      "color": "Black",
+      "health_status": "Healthy",
+      "vaccinated": false,
+      "dewormed": true,
+      "sterilized": false,
+      "quantity": 1,
+      "fee_myr": 0,
+      "photo_amt": 6,
+      "state": "Selangor",
+      "shelter_name": "PAWS Animal Welfare Selangor",
+      "description": "Coco is a 58-month-old black Beagle dog cared for by PAWS Animal Welfare Selangor in Selangor. Sweet-natured soul rescued from a monsoon drain, very resilient. Cleared by our volunteer vet and eating well daily. Still needs core vaccination shots before adoption. Needs spay/neuter sterilization support to prevent stray overpopulation.",
+      "urgency_score": 48.8,
+      "urgency_tier": "Moderate",
+      "donor_tags": [
+        "Dog Lover",
+        "Black & Brown Champions",
+        "Selangor Local"
+      ],
+      "similar_pet_ids": [
+        "PF-0243",
+        "PF-0282",
+        "PF-0138"
+      ],
+      "micro_goals": [
+        {
+          "id": "vaccination",
+          "label": "Core Vaccination",
+          "amount_myr": 25,
+          "reason": "Metadata indicates unvaccinated / unsure",
+          "funded": true
+        },
+        {
+          "id": "sterilization",
+          "label": "Spay / Neuter Support",
+          "amount_myr": 60,
+          "reason": "Adult/young pet awaiting sterilization",
+          "funded": false
+        },
+        {
+          "id": "kibble",
+          "label": "Monthly Kibble & Shelter Care (1 pet)",
+          "amount_myr": 30,
+          "reason": "Baseline monthly nutrition & shelter upkeep",
+          "funded": false
+        }
+      ],
+      "total_goal_myr": 115,
+      "raised_myr": 40,
+      "funding_pct": 34.8
+    },
+    {
+      "pet_id": "PF-0539",
+      "name": "Milo",
+      "species": "Dog",
+      "type_code": 1,
+      "age_months": 72,
+      "breed": "Terrier Mix",
+      "gender": "Female",
+      "color": "Golden",
+      "health_status": "Healthy",
+      "vaccinated": true,
+      "dewormed": true,
+      "sterilized": true,
+      "quantity": 1,
+      "fee_myr": 0,
+      "photo_amt": 1,
+      "state": "Sarawak",
+      "shelter_name": "Kuching Animal Haven",
+      "description": "Milo is a 72-month-old golden Terrier Mix dog cared for by Kuching Animal Haven in Sarawak. Shy at first due to street life, but warms up quickly with treats. Cleared by our volunteer vet and eating well daily. As a senior rescue, this sweet soul is often overlooked by adopters.",
+      "urgency_score": 48.6,
+      "urgency_tier": "Moderate",
+      "donor_tags": [
+        "Dog Lover",
+        "Senior Hero",
+        "Sarawak Local"
+      ],
+      "similar_pet_ids": [
+        "PF-0216",
+        "PF-0375",
+        "PF-0466"
+      ],
+      "micro_goals": [
+        {
+          "id": "kibble",
+          "label": "Monthly Kibble & Shelter Care (1 pet)",
+          "amount_myr": 30,
+          "reason": "Baseline monthly nutrition & shelter upkeep",
+          "funded": false
+        }
+      ],
+      "total_goal_myr": 30,
+      "raised_myr": 15,
+      "funding_pct": 50.0
+    },
+    {
+      "pet_id": "PF-0407",
+      "name": "Kitty",
+      "species": "Cat",
+      "type_code": 2,
+      "age_months": 62,
+      "breed": "Tuxedo",
+      "gender": "Male",
+      "color": "Yellow",
+      "health_status": "Healthy",
+      "vaccinated": false,
+      "dewormed": false,
+      "sterilized": false,
+      "quantity": 1,
+      "fee_myr": 0,
+      "photo_amt": 2,
+      "state": "Melaka",
+      "shelter_name": "Melaka Whiskers & Woofs",
+      "description": "Kitty is a 62-month-old yellow Tuxedo cat cared for by Melaka Whiskers & Woofs in Melaka. Loyal, calm, and house-trained; patiently waiting for a forever home. Cleared by our volunteer vet and eating well daily. Still needs core vaccination shots before adoption. Requires deworming and flea/tick prevention. Needs spay/neuter sterilization support to prevent stray overpopulation.",
+      "urgency_score": 48.6,
+      "urgency_tier": "Moderate",
+      "donor_tags": [
+        "Cat Lover",
+        "Melaka Local"
+      ],
+      "similar_pet_ids": [
+        "PF-0342",
+        "PF-0300",
+        "PF-0089"
+      ],
+      "micro_goals": [
+        {
+          "id": "vaccination",
+          "label": "Core Vaccination",
+          "amount_myr": 25,
+          "reason": "Metadata indicates unvaccinated / unsure",
+          "funded": true
+        },
+        {
+          "id": "deworming",
+          "label": "Deworming & Flea Care",
+          "amount_myr": 15,
+          "reason": "Metadata indicates deworming needed",
+          "funded": false
+        },
+        {
+          "id": "sterilization",
+          "label": "Spay / Neuter Support",
+          "amount_myr": 60,
+          "reason": "Adult/young pet awaiting sterilization",
+          "funded": false
+        },
+        {
+          "id": "kibble",
+          "label": "Monthly Kibble & Shelter Care (1 pet)",
+          "amount_myr": 30,
+          "reason": "Baseline monthly nutrition & shelter upkeep",
+          "funded": false
+        }
+      ],
+      "total_goal_myr": 130,
+      "raised_myr": 30,
+      "funding_pct": 23.1
+    },
+    {
+      "pet_id": "PF-0224",
+      "name": "Pandan",
+      "species": "Cat",
+      "type_code": 2,
+      "age_months": 54,
+      "breed": "Ginger Tabby",
+      "gender": "Male",
+      "color": "Black",
+      "health_status": "Healthy",
+      "vaccinated": true,
+      "dewormed": true,
+      "sterilized": true,
+      "quantity": 1,
+      "fee_myr": 150,
+      "photo_amt": 4,
+      "state": "Perak",
+      "shelter_name": "Perak Stray Care Network",
+      "description": "Pandan is a 54-month-old black Ginger Tabby cat cared for by Perak Stray Care Network in Perak. Sweet-natured soul rescued from a monsoon drain, very resilient. Cleared by our volunteer vet and eating well daily.",
+      "urgency_score": 48.3,
+      "urgency_tier": "Moderate",
+      "donor_tags": [
+        "Cat Lover",
+        "Black & Brown Champions",
+        "Perak Local"
+      ],
+      "similar_pet_ids": [
+        "PF-0527",
+        "PF-0578",
+        "PF-0375"
+      ],
+      "micro_goals": [
+        {
+          "id": "kibble",
+          "label": "Monthly Kibble & Shelter Care (1 pet)",
+          "amount_myr": 30,
+          "reason": "Baseline monthly nutrition & shelter upkeep",
+          "funded": false
+        }
+      ],
+      "total_goal_myr": 30,
+      "raised_myr": 10,
+      "funding_pct": 33.3
+    },
+    {
+      "pet_id": "PF-0242",
+      "name": "Mimi",
+      "species": "Cat",
+      "type_code": 2,
+      "age_months": 11,
+      "breed": "Calico",
+      "gender": "Male",
+      "color": "Cream",
+      "health_status": "Minor Injury",
+      "vaccinated": false,
+      "dewormed": true,
+      "sterilized": false,
+      "quantity": 1,
+      "fee_myr": 100,
+      "photo_amt": 2,
+      "state": "Pahang",
+      "shelter_name": "Kuantan Street Rescue",
+      "description": "Mimi is a 11-month-old cream Calico cat cared for by Kuantan Street Rescue in Pahang. Sweet-natured soul rescued from a monsoon drain, very resilient. Has a minor paw injury from the street; requires wound dressing and antibiotics. Still needs core vaccination shots before adoption. Needs spay/neuter sterilization support to prevent stray overpopulation.",
+      "urgency_score": 48.1,
+      "urgency_tier": "Moderate",
+      "donor_tags": [
+        "Cat Lover",
+        "Medical Rescue",
+        "Pahang Local"
+      ],
+      "similar_pet_ids": [
+        "PF-0545",
+        "PF-0023",
+        "PF-0300"
+      ],
+      "micro_goals": [
+        {
+          "id": "vaccination",
+          "label": "Core Vaccination",
+          "amount_myr": 25,
+          "reason": "Metadata indicates unvaccinated / unsure",
+          "funded": true
+        },
+        {
+          "id": "sterilization",
+          "label": "Spay / Neuter Support",
+          "amount_myr": 60,
+          "reason": "Adult/young pet awaiting sterilization",
+          "funded": true
+        },
+        {
+          "id": "medical_minor",
+          "label": "Vet Checkup & Medication",
+          "amount_myr": 80,
+          "reason": "Minor injury / medical treatment detected",
+          "funded": false
+        },
+        {
+          "id": "kibble",
+          "label": "Monthly Kibble & Shelter Care (1 pet)",
+          "amount_myr": 30,
+          "reason": "Baseline monthly nutrition & shelter upkeep",
+          "funded": false
+        }
+      ],
+      "total_goal_myr": 195,
+      "raised_myr": 105,
+      "funding_pct": 53.8
+    },
+    {
+      "pet_id": "PF-0426",
+      "name": "Raja",
+      "species": "Dog",
+      "type_code": 1,
+      "age_months": 12,
+      "breed": "Shih Tzu",
+      "gender": "Female",
+      "color": "Brown",
+      "health_status": "Healthy",
+      "vaccinated": false,
+      "dewormed": false,
+      "sterilized": false,
+      "quantity": 1,
+      "fee_myr": 50,
+      "photo_amt": 3,
+      "state": "Melaka",
+      "shelter_name": "Melaka Whiskers & Woofs",
+      "description": "Raja is a 12-month-old brown Shih Tzu dog cared for by Melaka Whiskers & Woofs in Melaka. Loyal, calm, and house-trained; patiently waiting for a forever home. Cleared by our volunteer vet and eating well daily. Still needs core vaccination shots before adoption. Requires deworming and flea/tick prevention. Needs spay/neuter sterilization support to prevent stray overpopulation.",
+      "urgency_score": 47.8,
+      "urgency_tier": "Moderate",
+      "donor_tags": [
+        "Dog Lover",
+        "Black & Brown Champions",
+        "Melaka Local"
+      ],
+      "similar_pet_ids": [
+        "PF-0090",
+        "PF-0300",
+        "PF-0342"
+      ],
+      "micro_goals": [
+        {
+          "id": "vaccination",
+          "label": "Core Vaccination",
+          "amount_myr": 25,
+          "reason": "Metadata indicates unvaccinated / unsure",
+          "funded": true
+        },
+        {
+          "id": "deworming",
+          "label": "Deworming & Flea Care",
+          "amount_myr": 15,
+          "reason": "Metadata indicates deworming needed",
+          "funded": true
+        },
+        {
+          "id": "sterilization",
+          "label": "Spay / Neuter Support",
+          "amount_myr": 60,
+          "reason": "Adult/young pet awaiting sterilization",
+          "funded": false
+        },
+        {
+          "id": "kibble",
+          "label": "Monthly Kibble & Shelter Care (1 pet)",
+          "amount_myr": 30,
+          "reason": "Baseline monthly nutrition & shelter upkeep",
+          "funded": false
+        }
+      ],
+      "total_goal_myr": 130,
+      "raised_myr": 50,
+      "funding_pct": 38.5
+    },
+    {
+      "pet_id": "PF-0465",
+      "name": "Coco",
+      "species": "Dog",
+      "type_code": 1,
+      "age_months": 62,
+      "breed": "Terrier Mix",
+      "gender": "Female",
+      "color": "White",
+      "health_status": "Serious Injury",
+      "vaccinated": false,
+      "dewormed": false,
+      "sterilized": true,
+      "quantity": 1,
+      "fee_myr": 0,
+      "photo_amt": 5,
+      "state": "Pahang",
+      "shelter_name": "Kuantan Street Rescue",
+      "description": "Coco is a 62-month-old white Terrier Mix dog cared for by Kuantan Street Rescue in Pahang. Sweet-natured soul rescued from a monsoon drain, very resilient. Diagnosed with respiratory infection and dental trauma; needs immediate veterinary treatment. Still needs core vaccination shots before adoption. Requires deworming and flea/tick prevention.",
+      "urgency_score": 47.7,
+      "urgency_tier": "Moderate",
+      "donor_tags": [
+        "Dog Lover",
+        "Medical Rescue",
+        "Pahang Local"
+      ],
+      "similar_pet_ids": [
+        "PF-0342",
+        "PF-0196",
+        "PF-0179"
+      ],
+      "micro_goals": [
+        {
+          "id": "vaccination",
+          "label": "Core Vaccination",
+          "amount_myr": 25,
+          "reason": "Metadata indicates unvaccinated / unsure",
+          "funded": true
+        },
+        {
+          "id": "deworming",
+          "label": "Deworming & Flea Care",
+          "amount_myr": 15,
+          "reason": "Metadata indicates deworming needed",
+          "funded": false
+        },
+        {
+          "id": "medical_urgent",
+          "label": "Urgent Vet Surgery & Rehab",
+          "amount_myr": 180,
+          "reason": "Serious injury / intensive medical care detected",
+          "funded": false
+        },
+        {
+          "id": "kibble",
+          "label": "Monthly Kibble & Shelter Care (1 pet)",
+          "amount_myr": 30,
+          "reason": "Baseline monthly nutrition & shelter upkeep",
+          "funded": false
+        }
+      ],
+      "total_goal_myr": 250,
+      "raised_myr": 35,
+      "funding_pct": 14.0
+    },
+    {
+      "pet_id": "PF-0022",
+      "name": "Comot",
+      "species": "Cat",
+      "type_code": 2,
+      "age_months": 30,
+      "breed": "Tabby",
+      "gender": "Male",
+      "color": "Black",
+      "health_status": "Healthy",
+      "vaccinated": true,
+      "dewormed": false,
+      "sterilized": false,
+      "quantity": 2,
+      "fee_myr": 100,
+      "photo_amt": 2,
+      "state": "Pahang",
+      "shelter_name": "Kuantan Street Rescue",
+      "description": "Comot is a 30-month-old black Tabby cat cared for by Kuantan Street Rescue in Pahang. Energetic and friendly, enjoys belly rubs and human company. Currently healthy and active with a good appetite. Requires deworming and flea/tick prevention. Needs spay/neuter sterilization support to prevent stray overpopulation. Bonded group of 2 rescues needing daily kibble and shelter care.",
+      "urgency_score": 47.6,
+      "urgency_tier": "Moderate",
+      "donor_tags": [
+        "Cat Lover",
+        "Black & Brown Champions",
+        "Pahang Local"
+      ],
+      "similar_pet_ids": [
+        "PF-0578",
+        "PF-0581",
+        "PF-0444"
+      ],
+      "micro_goals": [
+        {
+          "id": "deworming",
+          "label": "Deworming & Flea Care",
+          "amount_myr": 15,
+          "reason": "Metadata indicates deworming needed",
+          "funded": true
+        },
+        {
+          "id": "sterilization",
+          "label": "Spay / Neuter Support",
+          "amount_myr": 60,
+          "reason": "Adult/young pet awaiting sterilization",
+          "funded": false
+        },
+        {
+          "id": "kibble",
+          "label": "Monthly Kibble & Shelter Care (2 pets)",
+          "amount_myr": 60,
+          "reason": "Baseline monthly nutrition & shelter upkeep",
+          "funded": false
+        }
+      ],
+      "total_goal_myr": 135,
+      "raised_myr": 70,
+      "funding_pct": 51.9
+    },
+    {
+      "pet_id": "PF-0300",
+      "name": "Toby",
+      "species": "Dog",
+      "type_code": 1,
+      "age_months": 64,
+      "breed": "Spitz Mix",
+      "gender": "Male",
+      "color": "White",
+      "health_status": "Healthy",
+      "vaccinated": false,
+      "dewormed": false,
+      "sterilized": false,
+      "quantity": 1,
+      "fee_myr": 0,
+      "photo_amt": 3,
+      "state": "Johor",
+      "shelter_name": "Johor Fur & Whiskers Aid",
+      "description": "Toby is a 64-month-old white Spitz Mix dog cared for by Johor Fur & Whiskers Aid in Johor. Energetic and friendly, enjoys belly rubs and human company. Cleared by our volunteer vet and eating well daily. Still needs core vaccination shots before adoption. Requires deworming and flea/tick prevention. Needs spay/neuter sterilization support to prevent stray overpopulation.",
+      "urgency_score": 24.7,
+      "urgency_tier": "Low",
+      "donor_tags": [
+        "Dog Lover",
+        "Johor Local"
+      ],
+      "similar_pet_ids": [
+        "PF-0342",
+        "PF-0407",
+        "PF-0426"
+      ],
+      "micro_goals": [
+        {
+          "id": "vaccination",
+          "label": "Core Vaccination",
+          "amount_myr": 25,
+          "reason": "Metadata indicates unvaccinated / unsure",
+          "funded": true
+        },
+        {
+          "id": "deworming",
+          "label": "Deworming & Flea Care",
+          "amount_myr": 15,
+          "reason": "Metadata indicates deworming needed",
+          "funded": true
+        },
+        {
+          "id": "sterilization",
+          "label": "Spay / Neuter Support",
+          "amount_myr": 60,
+          "reason": "Adult/young pet awaiting sterilization",
+          "funded": false
+        },
+        {
+          "id": "kibble",
+          "label": "Monthly Kibble & Shelter Care (1 pet)",
+          "amount_myr": 30,
+          "reason": "Baseline monthly nutrition & shelter upkeep",
+          "funded": false
+        }
+      ],
+      "total_goal_myr": 130,
+      "raised_myr": 60,
+      "funding_pct": 46.2
+    },
+    {
+      "pet_id": "PF-0089",
+      "name": "Tofu",
+      "species": "Cat",
+      "type_code": 2,
+      "age_months": 13,
+      "breed": "Calico",
+      "gender": "Female",
+      "color": "White",
+      "health_status": "Healthy",
+      "vaccinated": false,
+      "dewormed": false,
+      "sterilized": false,
+      "quantity": 1,
+      "fee_myr": 50,
+      "photo_amt": 1,
+      "state": "Sarawak",
+      "shelter_name": "Kuching Animal Haven",
+      "description": "Tofu is a 13-month-old white Calico cat cared for by Kuching Animal Haven in Sarawak. Shy at first due to street life, but warms up quickly with treats. Currently healthy and active with a good appetite. Still needs core vaccination shots before adoption. Requires deworming and flea/tick prevention. Needs spay/neuter sterilization support to prevent stray overpopulation.",
+      "urgency_score": 24.4,
+      "urgency_tier": "Low",
+      "donor_tags": [
+        "Cat Lover",
+        "Sarawak Local"
+      ],
+      "similar_pet_ids": [
+        "PF-0407",
+        "PF-0581",
+        "PF-0444"
+      ],
+      "micro_goals": [
+        {
+          "id": "vaccination",
+          "label": "Core Vaccination",
+          "amount_myr": 25,
+          "reason": "Metadata indicates unvaccinated / unsure",
+          "funded": true
+        },
+        {
+          "id": "deworming",
+          "label": "Deworming & Flea Care",
+          "amount_myr": 15,
+          "reason": "Metadata indicates deworming needed",
+          "funded": true
+        },
+        {
+          "id": "sterilization",
+          "label": "Spay / Neuter Support",
+          "amount_myr": 60,
+          "reason": "Adult/young pet awaiting sterilization",
+          "funded": false
+        },
+        {
+          "id": "kibble",
+          "label": "Monthly Kibble & Shelter Care (1 pet)",
+          "amount_myr": 30,
+          "reason": "Baseline monthly nutrition & shelter upkeep",
+          "funded": true
+        }
+      ],
+      "total_goal_myr": 130,
+      "raised_myr": 75,
+      "funding_pct": 57.7
+    },
+    {
+      "pet_id": "PF-0297",
+      "name": "Olive",
+      "species": "Cat",
+      "type_code": 2,
+      "age_months": 2,
+      "breed": "Tuxedo",
+      "gender": "Male",
+      "color": "Brown",
+      "health_status": "Serious Injury",
+      "vaccinated": true,
+      "dewormed": false,
+      "sterilized": false,
+      "quantity": 1,
+      "fee_myr": 0,
+      "photo_amt": 3,
+      "state": "Kuala Lumpur",
+      "shelter_name": "KL Street Paws Rescue",
+      "description": "Olive is a 2-month-old brown Tuxedo cat cared for by KL Street Paws Rescue in Kuala Lumpur. Energetic and friendly, enjoys belly rubs and human company. Rescued after a road accident with a leg fracture; requires urgent vet surgery and rehab. Requires deworming and flea/tick prevention.",
+      "urgency_score": 23.9,
+      "urgency_tier": "Low",
+      "donor_tags": [
+        "Cat Lover",
+        "Medical Rescue",
+        "Black & Brown Champions",
+        "Kuala Lumpur Local"
+      ],
+      "similar_pet_ids": [
+        "PF-0085",
+        "PF-0391",
+        "PF-0242"
+      ],
+      "micro_goals": [
+        {
+          "id": "deworming",
+          "label": "Deworming & Flea Care",
+          "amount_myr": 15,
+          "reason": "Metadata indicates deworming needed",
+          "funded": true
+        },
+        {
+          "id": "medical_urgent",
+          "label": "Urgent Vet Surgery & Rehab",
+          "amount_myr": 180,
+          "reason": "Serious injury / intensive medical care detected",
+          "funded": false
+        },
+        {
+          "id": "kibble",
+          "label": "Monthly Kibble & Shelter Care (1 pet)",
+          "amount_myr": 30,
+          "reason": "Baseline monthly nutrition & shelter upkeep",
+          "funded": true
+        }
+      ],
+      "total_goal_myr": 225,
+      "raised_myr": 105,
+      "funding_pct": 46.7
+    },
+    {
+      "pet_id": "PF-0148",
+      "name": "Comot",
+      "species": "Cat",
+      "type_code": 2,
+      "age_months": 21,
+      "breed": "Siamese",
+      "gender": "Mixed Group",
+      "color": "White",
+      "health_status": "Healthy",
+      "vaccinated": false,
+      "dewormed": true,
+      "sterilized": true,
+      "quantity": 1,
+      "fee_myr": 100,
+      "photo_amt": 1,
+      "state": "Selangor",
+      "shelter_name": "PAWS Animal Welfare Selangor",
+      "description": "Comot is a 21-month-old white Siamese cat cared for by PAWS Animal Welfare Selangor in Selangor. Gentle and affectionate once comfortable, loves quiet afternoon naps. Currently healthy and active with a good appetite. Still needs core vaccination shots before adoption.",
+      "urgency_score": 23.9,
+      "urgency_tier": "Low",
+      "donor_tags": [
+        "Cat Lover",
+        "Selangor Local"
+      ],
+      "similar_pet_ids": [
+        "PF-0578",
+        "PF-0527",
+        "PF-0444"
+      ],
+      "micro_goals": [
+        {
+          "id": "vaccination",
+          "label": "Core Vaccination",
+          "amount_myr": 25,
+          "reason": "Metadata indicates unvaccinated / unsure",
+          "funded": false
+        },
+        {
+          "id": "kibble",
+          "label": "Monthly Kibble & Shelter Care (1 pet)",
+          "amount_myr": 30,
+          "reason": "Baseline monthly nutrition & shelter upkeep",
+          "funded": false
+        }
+      ],
+      "total_goal_myr": 55,
+      "raised_myr": 5,
+      "funding_pct": 9.1
+    },
+    {
+      "pet_id": "PF-0514",
+      "name": "Mochi",
+      "species": "Cat",
+      "type_code": 2,
+      "age_months": 19,
+      "breed": "Domestic Medium Hair",
+      "gender": "Female",
+      "color": "Yellow",
+      "health_status": "Healthy",
+      "vaccinated": true,
+      "dewormed": false,
+      "sterilized": false,
+      "quantity": 1,
+      "fee_myr": 100,
+      "photo_amt": 4,
+      "state": "Johor",
+      "shelter_name": "Johor Fur & Whiskers Aid",
+      "description": "Mochi is a 19-month-old yellow Domestic Medium Hair cat cared for by Johor Fur & Whiskers Aid in Johor. Energetic and friendly, enjoys belly rubs and human company. Cleared by our volunteer vet and eating well daily. Requires deworming and flea/tick prevention. Needs spay/neuter sterilization support to prevent stray overpopulation.",
+      "urgency_score": 23.9,
+      "urgency_tier": "Low",
+      "donor_tags": [
+        "Cat Lover",
+        "Johor Local"
+      ],
+      "similar_pet_ids": [
+        "PF-0407",
+        "PF-0242",
+        "PF-0300"
+      ],
+      "micro_goals": [
+        {
+          "id": "deworming",
+          "label": "Deworming & Flea Care",
+          "amount_myr": 15,
+          "reason": "Metadata indicates deworming needed",
+          "funded": true
+        },
+        {
+          "id": "sterilization",
+          "label": "Spay / Neuter Support",
+          "amount_myr": 60,
+          "reason": "Adult/young pet awaiting sterilization",
+          "funded": false
+        },
+        {
+          "id": "kibble",
+          "label": "Monthly Kibble & Shelter Care (1 pet)",
+          "amount_myr": 30,
+          "reason": "Baseline monthly nutrition & shelter upkeep",
+          "funded": true
+        }
+      ],
+      "total_goal_myr": 105,
+      "raised_myr": 65,
+      "funding_pct": 61.9
+    },
+    {
+      "pet_id": "PF-0425",
+      "name": "Shadow",
+      "species": "Dog",
+      "type_code": 1,
+      "age_months": 1,
+      "breed": "Mixed Breed (Kampung)",
+      "gender": "Male",
+      "color": "Yellow",
+      "health_status": "Healthy",
+      "vaccinated": true,
+      "dewormed": true,
+      "sterilized": false,
+      "quantity": 1,
+      "fee_myr": 0,
+      "photo_amt": 2,
+      "state": "Sabah",
+      "shelter_name": "Sabah Paws Sanctuary",
+      "description": "Shadow is a 1-month-old yellow Mixed Breed (Kampung) dog cared for by Sabah Paws Sanctuary in Sabah. Energetic and friendly, enjoys belly rubs and human company. Cleared by our volunteer vet and eating well daily.",
+      "urgency_score": 23.8,
+      "urgency_tier": "Low",
+      "donor_tags": [
+        "Dog Lover",
+        "Sabah Local"
+      ],
+      "similar_pet_ids": [
+        "PF-0168",
+        "PF-0403",
+        "PF-0450"
+      ],
+      "micro_goals": [
+        {
+          "id": "kibble",
+          "label": "Monthly Kibble & Shelter Care (1 pet)",
+          "amount_myr": 30,
+          "reason": "Baseline monthly nutrition & shelter upkeep",
+          "funded": false
+        }
+      ],
+      "total_goal_myr": 30,
+      "raised_myr": 20,
+      "funding_pct": 66.7
+    },
+    {
+      "pet_id": "PF-0403",
+      "name": "Boba",
+      "species": "Cat",
+      "type_code": 2,
+      "age_months": 1,
+      "breed": "Domestic Short Hair",
+      "gender": "Male",
+      "color": "White",
+      "health_status": "Healthy",
+      "vaccinated": false,
+      "dewormed": true,
+      "sterilized": false,
+      "quantity": 1,
+      "fee_myr": 0,
+      "photo_amt": 1,
+      "state": "Perak",
+      "shelter_name": "Perak Stray Care Network",
+      "description": "Boba is a 1-month-old white Domestic Short Hair cat cared for by Perak Stray Care Network in Perak. Playful, curious, and great with other shelter buddies. Currently healthy and active with a good appetite. Still needs core vaccination shots before adoption.",
+      "urgency_score": 23.2,
+      "urgency_tier": "Low",
+      "donor_tags": [
+        "Cat Lover",
+        "Perak Local"
+      ],
+      "similar_pet_ids": [
+        "PF-0587",
+        "PF-0168",
+        "PF-0450"
+      ],
+      "micro_goals": [
+        {
+          "id": "vaccination",
+          "label": "Core Vaccination",
+          "amount_myr": 25,
+          "reason": "Metadata indicates unvaccinated / unsure",
+          "funded": false
+        },
+        {
+          "id": "kibble",
+          "label": "Monthly Kibble & Shelter Care (1 pet)",
+          "amount_myr": 30,
+          "reason": "Baseline monthly nutrition & shelter upkeep",
+          "funded": false
+        }
+      ],
+      "total_goal_myr": 55,
+      "raised_myr": 5,
+      "funding_pct": 9.1
+    },
+    {
+      "pet_id": "PF-0525",
+      "name": "Tiger",
+      "species": "Cat",
+      "type_code": 2,
+      "age_months": 18,
+      "breed": "Domestic Short Hair",
+      "gender": "Female",
+      "color": "Cream",
+      "health_status": "Healthy",
+      "vaccinated": true,
+      "dewormed": false,
+      "sterilized": true,
+      "quantity": 3,
+      "fee_myr": 100,
+      "photo_amt": 6,
+      "state": "Perak",
+      "shelter_name": "Perak Stray Care Network",
+      "description": "Tiger is a 18-month-old cream Domestic Short Hair cat cared for by Perak Stray Care Network in Perak. Sweet-natured soul rescued from a monsoon drain, very resilient. Currently healthy and active with a good appetite. Requires deworming and flea/tick prevention. Bonded group of 3 rescues needing daily kibble and shelter care.",
+      "urgency_score": 23.0,
+      "urgency_tier": "Low",
+      "donor_tags": [
+        "Cat Lover",
+        "Perak Local"
+      ],
+      "similar_pet_ids": [
+        "PF-0578",
+        "PF-0581",
+        "PF-0338"
+      ],
+      "micro_goals": [
+        {
+          "id": "deworming",
+          "label": "Deworming & Flea Care",
+          "amount_myr": 15,
+          "reason": "Metadata indicates deworming needed",
+          "funded": true
+        },
+        {
+          "id": "kibble",
+          "label": "Monthly Kibble & Shelter Care (3 pets)",
+          "amount_myr": 90,
+          "reason": "Baseline monthly nutrition & shelter upkeep",
+          "funded": false
+        }
+      ],
+      "total_goal_myr": 105,
+      "raised_myr": 70,
+      "funding_pct": 66.7
+    }
+  ]
+}

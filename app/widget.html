@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FurFund Embeddable Pet Widget</title>
+  <style>
+    :root {
+      --w-bg: #ffffff;
+      --w-subtle: #f2f6f5;
+      --w-border: #dce5e2;
+      --w-text: #132220;
+      --w-muted: #5a6d6a;
+      --w-brand: #0d6e6e;
+      --w-accent: #ea580c;
+      --w-accent-hover: #c2410c;
+      --w-success: #15803d;
+      --w-success-bg: #f0fdf4;
+    }
+
+    body.theme-warm {
+      --w-bg: #fffaf5;
+      --w-subtle: #fff1e6;
+      --w-border: #fed7aa;
+      --w-brand: #c2410c;
+      --w-accent: #0d6e6e;
+      --w-accent-hover: #094e4e;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--w-bg);
+      color: var(--w-text);
+    }
+
+    .widget {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-height: 100vh;
+    }
+
+    .w-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .w-brand {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--w-brand);
+    }
+
+    .w-urgency {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: #fef2f2;
+      color: #dc2626;
+      border: 1px solid #fecaca;
+    }
+
+    .w-pet-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .w-avatar {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: var(--w-subtle);
+      border: 1px solid var(--w-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+
+    .w-pet-name {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .w-pet-meta {
+      font-size: 12px;
+      color: var(--w-muted);
+      margin-top: 2px;
+    }
+
+    .w-progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    .w-track {
+      height: 8px;
+      background: var(--w-subtle);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .w-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--w-brand), #14b8a6);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .w-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--w-muted);
+    }
+
+    .w-goals {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .w-goal-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--w-border);
+      background: #ffffff;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--w-text);
+      transition: all 0.15s ease;
+    }
+
+    .w-goal-btn:hover:not(:disabled) {
+      border-color: var(--w-accent);
+      background: var(--w-subtle);
+    }
+
+    .w-goal-btn.funded {
+      background: var(--w-success-bg);
+      border-color: #bbf7d0;
+      cursor: default;
+    }
+
+    .w-price {
+      background: var(--w-accent);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .w-goal-btn.funded .w-price {
+      background: var(--w-success);
+    }
+
+    .w-thanks {
+      display: none;
+      background: var(--w-success-bg);
+      border: 1px solid #bbf7d0;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      color: #14532d;
+      font-weight: 600;
+    }
+
+    .w-thanks.show {
+      display: block;
+    }
+
+    .w-footer {
+      margin-top: auto;
+      padding-top: 6px;
+      border-top: 1px solid var(--w-border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      color: var(--w-muted);
+    }
+
+    .w-footer a {
+      color: var(--w-brand);
+      font-weight: 700;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="widget" id="widgetRoot">
+    <div class="w-top">
+      <span class="w-brand">🐾 FurFund × PetFinder.my</span>
+      <span class="w-urgency" id="wUrgency">⚡ Urgency 91/100</span>
+    </div>
+
+    <div class="w-pet-row">
+      <div class="w-avatar" id="wAvatar">🐶</div>
+      <div>
+        <h1 class="w-pet-name" id="wName">Milo</h1>
+        <div class="w-pet-meta" id="wMeta">Dog · Local Mixed Breed · Selangor</div>
+      </div>
+    </div>
+
+    <div>
+      <div class="w-progress-meta">
+        <span id="wRaised">RM 35 raised</span>
+        <span id="wGoal" style="color:var(--w-muted); font-weight:600;">Goal RM 155</span>
+      </div>
+      <div class="w-track">
+        <div class="w-fill" id="wFill" style="width:23%"></div>
+      </div>
+    </div>
+
+    <div>
+      <div class="w-label" style="margin-bottom:6px;">1-Tap Care Micro-Sponsorship</div>
+      <div class="w-goals" id="wGoals"></div>
+    </div>
+
+    <div class="w-thanks" id="wThanks"></div>
+
+    <div class="w-footer">
+      <span>DuitNow · TNG · FPX (Demo)</span>
+      <a href="index.html" target="_blank" rel="noopener">Open Full FurFund ↗</a>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const FALLBACK = [
+        {
+          pet_id: "PF-MY-1042",
+          name: "Milo",
+          type: "Dog",
+          breed: "Local Mixed Breed",
+          state: "Selangor",
+          urgency_score: 91,
+          raised_rm: 35,
+          micro_goals: [
+            { id: "g1", label: "Healthy Soft Treat Pack", amount_rm: 5, funded: false },
+            { id: "g2", label: "Deworming Treatment", amount_rm: 15, funded: false },
+            { id: "g3", label: "Monthly Senior Kibble", amount_rm: 30, funded: false }
+          ]
+        },
+        {
+          pet_id: "PF-MY-2088",
+          name: "Luna",
+          type: "Cat",
+          breed: "Domestic Short Hair",
+          state: "Kuala Lumpur",
+          urgency_score: 84,
+          raised_rm: 45,
+          micro_goals: [
+            { id: "g1", label: "Wet Food & Treats", amount_rm: 5, funded: false },
+            { id: "g2", label: "Eye Drops & Vet Wipe", amount_rm: 15, funded: false },
+            { id: "g3", label: "Monthly Cat Kibble", amount_rm: 30, funded: false }
+          ]
+        }
+      ];
+
+      const params = new URLSearchParams(window.location.search);
+      const requestedPetId = params.get("pet");
+      const theme = params.get("theme");
+      if (theme === "warm") document.body.classList.add("theme-warm");
+
+      let pet = null;
+
+      function normalize(raw) {
+        const rawType = raw.species ?? raw.type ?? raw.Type ?? raw.type_code ?? "Dog";
+        const typeStr = rawType === 1 || String(rawType).toLowerCase() === "dog" ? "Dog" : "Cat";
+        const goals = (raw.micro_goals || raw.microGoals || [
+          { id: "g1", label: "Healthy Treat", amount_rm: 5, funded: false },
+          { id: "g2", label: "Deworming Care", amount_rm: 15, funded: false },
+          { id: "g3", label: "Monthly Kibble", amount_rm: 30, funded: false }
+        ]).slice(0, 3).map((g, i) => ({
+          id: g.id || ("g" + i),
+          label: g.label || g.name || g.item || "Care Item",
+          amount_rm: Number(g.amount_myr ?? g.amount_rm ?? g.amount ?? g.cost_rm ?? 15),
+          funded: Boolean(g.funded)
+        }));
+        const goalTotal = goals.reduce((s, g) => s + g.amount_rm, 0);
+        const raised = Number(raw.raised_myr ?? raw.raised_rm ?? 15);
+        return {
+          pet_id: String(raw.pet_id || raw.PetID || raw.id || "PF-MY-1042"),
+          name: raw.name || raw.Name || "Shelter Pet",
+          type: typeStr,
+          breed: raw.breed || raw.Breed1 || "Mixed Breed",
+          state: raw.state || raw.State || "Selangor",
+          urgency_score: Math.round(Number(raw.urgency_score ?? raw.urgencyScore ?? 85)),
+          raised_rm: raised,
+          goal_rm: Math.max(goalTotal, raised + goalTotal),
+          micro_goals: goals
+        };
+      }
+
+      function render() {
+        const pct = Math.min(100, Math.round((pet.raised_rm / Math.max(1, pet.goal_rm)) * 100));
+        document.getElementById("wAvatar").textContent = pet.type === "Cat" ? "🐱" : "🐶";
+        document.getElementById("wName").textContent = pet.name;
+        document.getElementById("wMeta").textContent = `${pet.type} · ${pet.breed} · ${pet.state}`;
+        document.getElementById("wUrgency").textContent = `⚡ Urgency ${pet.urgency_score}/100`;
+        document.getElementById("wRaised").textContent = `RM ${pet.raised_rm} raised (${pct}%)`;
+        document.getElementById("wGoal").textContent = `Goal RM ${pet.goal_rm}`;
+        document.getElementById("wFill").style.width = `${pct}%`;
+
+        const container = document.getElementById("wGoals");
+        container.innerHTML = "";
+        pet.micro_goals.forEach((g) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "w-goal-btn" + (g.funded ? " funded" : "");
+          btn.disabled = g.funded;
+          btn.innerHTML = `<span>${g.funded ? "✅" : "🐾"} ${g.label}</span><span class="w-price">${g.funded ? "Funded" : "RM " + g.amount_rm}</span>`;
+          btn.addEventListener("click", () => {
+            g.funded = true;
+            pet.raised_rm = Math.min(pet.goal_rm, pet.raised_rm + g.amount_rm);
+            const thanks = document.getElementById("wThanks");
+            thanks.textContent = `🎉 Thank you! You sponsored ${g.label} (RM ${g.amount_rm}) for ${pet.name}.`;
+            thanks.classList.add("show");
+            render();
+          });
+          container.appendChild(btn);
+        });
+      }
+
+      async function init() {
+        let list = FALLBACK;
+        for (const url of ["./pet_campaigns.json", "../ml/pet_campaigns.json"]) {
+          try {
+            const res = await fetch(url, { cache: "no-store" });
+            if (!res.ok) continue;
+            const json = await res.json();
+            const arr = Array.isArray(json) ? json : (json.campaigns || json.pets || json.data || []);
+            if (arr.length) {
+              list = arr;
+              break;
+            }
+          } catch (_e) {
+            // Try next URL
+          }
+        }
+        const normalized = list.map(normalize);
+        pet = (requestedPetId && normalized.find((p) => p.pet_id === requestedPetId)) || normalized[0];
+        render();
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>
